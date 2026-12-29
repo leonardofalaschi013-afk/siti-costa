@@ -1,0 +1,133 @@
+/* Baia del Rogiolo, stabilimento a Quercianella dal 1961 */
+@font-face{font-family:"Syne";src:url(../font/syne-0.woff2) format("woff2");font-weight:700 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../font/inter-tight-0.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+mark{background:var(--conf-f,#ffe27a);color:var(--conf-t,#221a00);padding:.05em .35em;font-weight:600;white-space:nowrap;font-style:normal}
+:focus-visible{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.salta{position:fixed;left:16px;top:-90px;z-index:99;background:#111;color:#fff;padding:12px 18px}
+.salta:focus{top:12px}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* modulo: ogni sito ne cambia misure, bordi e colori */
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:var(--m-aria,22px) 20px;align-content:start}
+.modulo>*{grid-column:1/-1}.modulo .mezzo{grid-column:auto}
+.modulo legend,.modulo .campo>label{display:block;font-weight:var(--m-peso,600);padding:0;margin-bottom:9px}
+.scelte{display:flex;flex-wrap:wrap;gap:10px}
+.scelte label{position:relative;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.scelte span{display:block;padding:11px 17px;line-height:1.2;border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);transition:background .2s,color .2s}
+.scelte input:checked+span{background:var(--m-su,#111);color:var(--m-su-t,#fff);border-color:var(--m-su,#111)}
+.scelte input:focus-visible+span{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 14px;background:var(--m-fondo,#fff);color:var(--m-testo,#111);border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);line-height:1.4}
+.campo textarea{min-height:124px;resize:vertical;display:block}
+.campo [aria-invalid=true]{border-color:var(--m-err,#b3261e)}
+.consenso{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.consenso input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--m-su,#111)}
+.errore{color:var(--m-err,#b3261e);font-weight:600;margin-top:7px}
+.modulo>.errore{margin-top:-12px}
+.esito:not(:empty){border-left:4px solid currentColor;padding-left:14px;font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:760px){.modulo{grid-template-columns:1fr}.modulo .mezzo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.invia{justify-content:center}
+.riga{padding-bottom:.17em;margin-bottom:-.17em}
+
+:root{--abisso:#06303f;--mare:#0b5a78;--ombrellone:#169fdc;--canoa:#c9420f;--ciottolo:#efe9df;--ink:#0b2c38;
+--fuoco:#0b2c38;--m-fondo:#fff;--m-testo:#0b2c38;--m-bordo:2px solid #0b2c38;--m-raggio:0 0 18px 18px;--m-su:#0b5a78;--m-su-t:#fff;--m-err:#a62410;
+--lato:clamp(20px,4.6vw,76px)}
+body{background:var(--ciottolo);color:var(--ink);font:450 clamp(17px,.35vw + 14px,20px)/1.58 "Inter Tight",system-ui,sans-serif}
+h1,h2,h3{font-family:"Syne",sans-serif;font-weight:800;line-height:.98;letter-spacing:-.03em}
+h2{font-size:clamp(2.3rem,4.7vw,4.5rem)}
+h3{font-size:1.4rem;letter-spacing:-.015em;line-height:1.15}
+/* due menu: sopra e sotto il pelo dell'acqua */
+.due-acque{position:fixed;z-index:20;top:0;left:0;right:0;display:grid;grid-template-columns:auto 1fr auto;height:60px;font-weight:600}
+.due-acque>*{display:flex;align-items:center}
+.due-acque a{text-decoration:none;display:flex;align-items:center;height:100%;white-space:nowrap}
+.due-acque .nome{background:var(--canoa);color:#fff;padding:0 24px 0 var(--lato);font:800 1.2rem/1 "Syne",sans-serif;letter-spacing:-.02em}
+.sopra-menu,.sotto-menu{gap:clamp(16px,2vw,34px);padding:0 26px}
+.sopra-menu{background:var(--ciottolo)}
+.sotto-menu{background:var(--abisso);color:#fff;padding-right:var(--lato);--fuoco:#fff}
+.due-acque [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.tasto{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;background:var(--canoa);color:#fff;border:0;border-radius:0 0 27px 27px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .25s}.tasto:hover{background:#9c3009}
+/* la linea dell'acqua */
+.tuffo{position:relative;height:330vh}
+.scena{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#bfe0ee}
+.scena picture,.scena img{position:absolute;inset:0;width:100%;height:100%}
+.scena img{object-fit:cover}
+.cielo img{object-position:50% 22%}
+.riemersa{visibility:hidden}
+.riemersa::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,30,42,.92),rgba(4,30,42,.6) 34%,transparent 70%)}
+.cielo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,50,75,.42),transparent 50%)}
+.scritta{position:absolute;z-index:2;left:var(--lato);right:var(--lato);color:#fff}
+h1.scritta{top:calc(60px + 6.4vh);font-size:clamp(3.1rem,7vw,7.2rem);max-width:10em}
+.acqua{position:absolute;inset:0;z-index:3;overflow:hidden;transform:translateY(70%);will-change:transform;color:#fff}
+.dentro{position:absolute;inset:0;transform:translateY(-70%);will-change:transform;background:var(--abisso)}
+.dentro img{object-fit:none;object-fit:cover;object-position:50% 100%;transform:scale(1.55);transform-origin:46% 100%;opacity:.8;mix-blend-mode:luminosity}
+.dentro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,88,118,.86),rgba(5,62,84,.72) 45%,rgba(4,38,52,.66))}
+.onda{position:absolute;z-index:4;left:0;top:0;width:200%;height:44px;transform:translateY(calc(70vh - 22px));will-change:transform}
+.onda svg{width:100%;height:100%;animation:onda 14s linear infinite}
+@keyframes onda{to{transform:translateX(-50%)}}
+.fondali{position:absolute;z-index:2;left:var(--lato);right:var(--lato);bottom:9vh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:clamp(26px,6vw,110px);align-items:end}
+.fondali p{margin-top:20px;max-width:30em;font-size:1.06em}
+.fondali h2{font-size:clamp(2.6rem,6vw,6rem)}.fondali ul{font:800 clamp(1.7rem,3.3vw,3.3rem)/1.2 "Syne",sans-serif;letter-spacing:-.02em}
+.fondali li{border-bottom:2px solid rgba(255,255,255,.5);padding:.28em 0}
+.sottotitolo{position:absolute;z-index:2;left:var(--lato);bottom:6.5vh;max-width:none;font-weight:500;font-size:1.1em}
+.riemersa .testo{position:absolute;z-index:2;left:var(--lato);right:var(--lato);bottom:8vh;color:#fff;display:flex;justify-content:space-between;align-items:end;gap:40px}
+.riemersa .testo p{max-width:27em}
+.riemersa h2{max-width:8em}
+/* rotta */
+.rotta{padding:clamp(76px,13vh,150px) var(--lato) clamp(50px,8vh,90px)}
+.rotta .capo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,90px);align-items:end}
+.rotta svg{width:100%;height:auto;margin-top:36px;overflow:visible}
+.rotta text{font:700 25px "Syne",sans-serif;fill:var(--ink)}
+.rotta text.p{font:500 19px "Inter Tight",sans-serif}
+/* cristo */
+.cristo{background:var(--abisso);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;--fuoco:#fff}
+.cristo>div{padding:clamp(40px,6vw,90px) clamp(24px,5vw,90px) clamp(40px,6vw,90px) var(--lato)}
+.cristo b{white-space:nowrap;display:block;font:800 clamp(4.6rem,8.4vw,8.6rem)/.85 "Syne",sans-serif;letter-spacing:-.06em;color:#7fd3f2;margin-bottom:24px}
+.cristo p{margin-top:18px;max-width:27em}
+.cristo figure img{width:100%;height:min(94vh,900px);object-fit:cover}
+.cristo figcaption{font-size:.9rem;padding:10px 20px 12px}
+/* due metà */
+.meta{display:grid;grid-template-columns:1fr 1fr;overflow:clip}
+.meta .fissa{position:sticky;top:60px;height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,6vw,110px) 0 var(--lato)}
+.meta .fissa p{margin-top:20px;max-width:28em}.meta dl{margin-top:26px}.meta dl div{padding:12px 0;border-top:2px solid var(--ink)}.meta dt{font-weight:700}
+.meta .scorre{display:grid;gap:12px}
+.meta .scorre img{width:100%;height:80vh;object-fit:cover}
+/* ieri */
+.ieri{position:relative;background:#111;color:#fff;--fuoco:#fff}
+.ieri img{width:100%;height:min(108vh,1000px);object-fit:cover;object-position:50% 60%;opacity:.86}
+.ieri div{position:absolute;left:var(--lato);right:var(--lato);bottom:clamp(26px,6vh,70px)}
+.ieri::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent)}
+.ieri div{z-index:1}.ieri p{max-width:32em;margin-top:16px;font-size:1.08em}
+.prenota{padding:clamp(76px,13vh,150px) var(--lato) 34px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,120px)}
+.grande{display:inline-block;white-space:nowrap;margin-top:24px;font:800 clamp(1.9rem,3.3vw,3.3rem)/1 "Syne",sans-serif;letter-spacing:-.03em;text-decoration-color:var(--canoa);text-decoration-thickness:4px;text-underline-offset:10px}
+.prenota .dove{margin-top:30px;display:grid;gap:12px}.prenota h2+p{margin-top:18px}.prenota h2{font-size:clamp(2.05rem,3.7vw,3.7rem)}
+.piede{grid-column:1/-1;border-top:3px solid var(--ink);padding-top:20px;font-size:.94rem;display:grid;gap:4px}
+.barra{display:none}
+@media (max-width:1180px) and (min-width:761px){.sopra-menu,.sotto-menu{gap:14px;padding:0 14px;font-size:.92rem}.due-acque .nome{padding-right:14px}}
+@media (max-width:900px){.sopra-menu,.sotto-menu{display:none}.due-acque{grid-template-columns:1fr}.due-acque .nome{padding-left:20px}
+.tuffo{height:300vh}.cielo img{object-position:46% 50%}
+h1.scritta{font-size:clamp(2.8rem,13.3vw,6.2rem);top:calc(60px + 4vh)}
+.sottotitolo{left:20px;right:20px;max-width:none;bottom:4.5vh;font-size:1em}
+.fondali{grid-template-columns:1fr;bottom:11vh;gap:20px}.fondali h2{font-size:clamp(2.2rem,11vw,4rem)}.fondali p{margin-top:12px;font-size:1em}.fondali li{padding:.16em 0}
+.riemersa .testo{display:block;bottom:13vh}.riemersa .testo p{margin-top:14px}
+.rotta .capo{grid-template-columns:1fr}.rotta .mappa{overflow-x:auto;margin:0 -20px;padding:0 20px}.rotta svg{width:860px}
+.cristo{grid-template-columns:1fr}.cristo figure{order:-1}.cristo figure img{height:auto}.cristo>div{padding:34px 20px 60px}
+.meta{grid-template-columns:1fr}.meta .fissa{position:static;height:auto;padding:70px 20px 34px}.meta .scorre img{height:auto}
+.ieri img{height:86vh;object-position:62% 50%}
+.prenota{grid-template-columns:1fr}.piede{padding-bottom:92px}
+.barra{position:fixed;z-index:19;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;transform:translateY(105%);transition:transform .35s;padding-bottom:env(safe-area-inset-bottom);background:var(--canoa)}.barra.su{transform:none}
+.barra a{display:flex;align-items:center;justify-content:center;min-height:58px;text-decoration:none;font-weight:700;color:#fff}.barra a+a{background:var(--abisso)}
+}
+@media (min-width:901px) and (max-height:640px){h1.scritta{font-size:min(8.5vw,19vh)}.fondali{bottom:5vh}.fondali ul{font-size:1.3rem}}
+@media (min-width:1900px){html{font-size:118%}}
+@media (prefers-reduced-motion:reduce){.tuffo{height:auto}.scena{position:relative;height:auto;overflow:visible}.cielo,.riemersa,.acqua{position:relative!important;height:100vh;transform:none!important;visibility:visible}.dentro{transform:none!important}.onda{display:none}.sottotitolo{display:none}}

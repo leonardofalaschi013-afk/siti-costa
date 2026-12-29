@@ -1,0 +1,91 @@
+/* Delta Immobiliare, Rosignano Solvay */
+@font-face{font-family:"Geologica";src:url(../font/geologica-0.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+mark{background:var(--conf-f,#ffe27a);color:var(--conf-t,#221a00);padding:.05em .35em;font-weight:600;white-space:nowrap;font-style:normal}
+:focus-visible{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.salta{position:fixed;left:16px;top:-90px;z-index:99;background:#111;color:#fff;padding:12px 18px}
+.salta:focus{top:12px}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* modulo: ogni sito ne cambia misure, bordi e colori */
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:var(--m-aria,22px) 20px;align-content:start}
+.modulo>*{grid-column:1/-1}.modulo .mezzo{grid-column:auto}
+.modulo legend,.modulo .campo>label{display:block;font-weight:var(--m-peso,600);padding:0;margin-bottom:9px}
+.scelte{display:flex;flex-wrap:wrap;gap:10px}
+.scelte label{position:relative;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.scelte span{display:block;padding:11px 17px;line-height:1.2;border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);transition:background .2s,color .2s}
+.scelte input:checked+span{background:var(--m-su,#111);color:var(--m-su-t,#fff);border-color:var(--m-su,#111)}
+.scelte input:focus-visible+span{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 14px;background:var(--m-fondo,#fff);color:var(--m-testo,#111);border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);line-height:1.4}
+.campo textarea{min-height:124px;resize:vertical;display:block}
+.campo [aria-invalid=true]{border-color:var(--m-err,#b3261e)}
+.consenso{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.consenso input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--m-su,#111)}
+.errore{color:var(--m-err,#b3261e);font-weight:600;margin-top:7px}
+.modulo>.errore{margin-top:-12px}
+.esito:not(:empty){border-left:4px solid currentColor;padding-left:14px;font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:760px){.modulo{grid-template-columns:1fr}.modulo .mezzo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.invia{justify-content:center}
+.riga{padding-bottom:.17em;margin-bottom:-.17em}
+
+:root{--carta:#f1f2ed;--ink:#16231e;--persiana:#1c6446;--coppo:#b3431f;--filo:#8d958c;--fuoco:#b3431f;--m-fondo:#fff;--m-testo:#16231e;--m-bordo:1px solid #16231e;--m-su:#1c6446;--m-su-t:#fff;--m-err:#9c2d14;--lato:clamp(20px,4.4vw,80px)}
+body{background:var(--carta);color:var(--ink);font:400 clamp(17px,.35vw + 14px,20.5px)/1.55 "Geologica",system-ui,sans-serif}
+h1,h2,h3{font-weight:500;line-height:1.02;letter-spacing:-.045em}h2{font-size:clamp(2.3rem,5vw,5.2rem)}
+.tasto{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;background:var(--persiana);color:#fff;border:0;font-weight:500;text-decoration:none;cursor:pointer;transition:background .25s}.tasto:hover{background:var(--ink)}
+/* pulsantiera dell'ascensore */
+.piani{position:fixed;z-index:9;right:22px;top:50%;transform:translateY(-50%);background:#d9d8cf;padding:9px;display:grid;gap:7px;border-radius:5px;box-shadow:0 1px 0 #fff inset,0 10px 26px -14px rgba(22,35,30,.6)}
+.piani a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#f7f6f1;border:1.5px solid #8b8c83;text-decoration:none;font-weight:600;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s,color .2s}
+.piani a:hover{border-color:var(--ink)}.piani a[aria-current]{background:var(--coppo);border-color:var(--coppo);color:#fff}
+/* la casa che si apre */
+.casa{position:relative;height:250vh}.tavola{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tavola canvas,.tavola .ferma{position:absolute;left:50%;bottom:0;height:min(98vh,72vw);aspect-ratio:780/1035;width:auto;max-width:none;transform:translateX(-50%)}
+.tavola h1{position:absolute;z-index:2;left:var(--lato);top:clamp(22px,4.6vh,50px);font-size:clamp(3.2rem,11.2vw,13rem);letter-spacing:-.065em;line-height:.88;white-space:nowrap}
+.tavola .sotto{position:absolute;z-index:2;left:var(--lato);bottom:clamp(28px,6vh,60px);max-width:19rem;display:grid;gap:20px;justify-items:start}
+.nota{position:absolute;z-index:3;width:calc(50vw - min(98vh,72vw)*.377 - var(--lato) + 1vw)}.nota.d{width:calc(50vw - min(98vh,72vw)*.377 - 100px)}
+.nota::before{content:"";position:absolute;top:0;height:1px;background:var(--ink);width:var(--l);transform:scaleX(var(--k,1))}
+.nota::after{content:"";position:absolute;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--coppo)}
+.nota.s{left:var(--lato)}.nota.s::before{left:0;transform-origin:0 0}.nota.s::after{left:calc(var(--l) - 5px)}
+.nota.d{right:92px}.nota.d::before{right:0;transform-origin:100% 0}.nota.d::after{right:calc(var(--l) - 5px)}
+.nota h2{font-size:clamp(1.7rem,2.5vw,2.7rem);padding-top:16px}.nota p{margin:8px 0 10px;max-width:19em}
+/* zona */
+.zona{overflow:clip;padding:clamp(100px,18vh,200px) var(--lato);background:var(--persiana);color:#fff;--fuoco:#fff}
+.zona ul{margin:0;padding:0}.zona li{font-size:clamp(2.7rem,10.6vw,12.4rem);line-height:.98;letter-spacing:-.065em;font-weight:500}.zona li:nth-child(2){padding-left:18vw}.zona li:nth-child(3){padding-left:3.4vw}
+.zona p{max-width:27em;margin:clamp(34px,7vh,70px) 0 0 auto;margin-right:9vw}
+/* planimetria */
+.carte{padding:clamp(100px,18vh,200px) var(--lato);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:6vw;align-items:center;padding-right:calc(var(--lato) + 70px)}
+.carte svg{width:100%;height:auto;overflow:visible}.carte .muro{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:square}.carte .fine{fill:none;stroke:var(--ink);stroke-width:1.6}.carte .quota{fill:none;stroke:var(--coppo);stroke-width:1.6}.carte text{font:500 17px "Geologica",sans-serif;fill:var(--ink)}.carte .q{fill:var(--coppo)}
+.carte ul{margin-top:26px}.carte li{border-top:1px solid var(--ink);padding:14px 0}
+/* scala */
+.scala{padding:clamp(70px,10vh,130px) 0 0;overflow:hidden}.scala h2{padding:0 var(--lato);max-width:10em}
+.scala ol{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;margin-top:-4vh}
+.scala li{background:var(--ink);color:#fff;padding:26px clamp(18px,2vw,34px) 44px;min-height:var(--h)}.scala li:nth-child(1){--h:25vh}.scala li:nth-child(2){--h:39vh}.scala li:nth-child(3){--h:53vh}.scala li:nth-child(4){--h:67vh;background:var(--coppo)}
+.scala h3{font-size:clamp(1.6rem,2.5vw,2.7rem);margin-bottom:12px}
+/* contatti */
+.parla{background:var(--ink);color:#fff;padding:clamp(90px,16vh,170px) var(--lato) 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6vw;--fuoco:#ffb59b;--conf-f:#f1c9a6;--m-bordo:1px solid #fff;--m-su:#fff;--m-su-t:#16231e;--m-err:#ffb59b;padding-right:calc(var(--lato) + 70px)}
+.parla .campo input,.parla .campo select,.parla .campo textarea{border-color:#fff}
+.parla .n{display:inline-block;font-size:clamp(2rem,3.6vw,3.6rem);letter-spacing:-.045em;font-weight:500;margin:26px 0 14px;text-decoration-thickness:2px;text-underline-offset:.16em}
+.piede{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.55);padding-top:16px;display:grid;gap:4px;font-size:.92em}
+.fermo .casa{height:auto}.fermo .tavola{position:relative}.fermo .tavola .sotto{display:none}.fermo .tavola h1{font-size:clamp(2.4rem,4.4vw,5rem)}
+.piani .chiama{display:none}
+@media (max-width:900px){
+.piani{right:auto;left:0;top:auto;bottom:0;transform:none;width:100%;border-radius:0;grid-template-columns:repeat(4,46px) 1fr;align-items:center;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+.piani .chiama{display:grid;width:auto;height:46px;border-radius:3px;background:var(--persiana);color:#fff;border:0}
+.casa{height:330vh}.tavola canvas,.tavola .ferma{height:auto;width:min(112vw,62svh);bottom:calc(150px + 11svh)}
+.tavola h1{font-size:16.6vw;white-space:normal;top:24px}.tavola .sotto{width:auto;right:var(--lato);bottom:calc(84px + env(safe-area-inset-bottom));gap:12px}.tavola .sotto .tasto{display:none}
+.nota,.nota.d{left:var(--lato);right:var(--lato);width:auto;top:auto!important;bottom:calc(84px + env(safe-area-inset-bottom));min-height:148px;border-top:1px solid var(--ink)}.nota::before,.nota::after{display:none}.nota h2{font-size:1.9rem;padding-top:12px}.nota p{max-width:none;margin:6px 0 4px}
+.carte text{font-size:30px}.nota a{padding:6px 0;display:inline-block}.zona li{font-size:13.6vw}.zona li:nth-child(2){padding-left:14vw}.zona p{margin-right:0}
+.carte,.parla{grid-template-columns:minmax(0,1fr);gap:46px;padding-right:var(--lato)}.parla{padding-bottom:96px}
+.scala ol{grid-template-columns:1fr;margin:40px 0 0}.scala li{min-height:0!important;padding:24px var(--lato) 28px}.scala li:nth-child(2){margin-left:9vw}.scala li:nth-child(3){margin-left:18vw}.scala li:nth-child(4){margin-left:27vw}.scala li+li{border-top:1px solid rgba(255,255,255,.4)}
+.fermo .tavola{height:auto;padding:120px 0 30px;display:block}.fermo .tavola .ferma{position:static;transform:none;width:100%;height:auto}.fermo .nota,.fermo .nota.d{position:static;margin:0 var(--lato) 20px;min-height:0}
+}

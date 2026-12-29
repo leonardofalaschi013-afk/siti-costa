@@ -1,0 +1,136 @@
+/* Hotel Rosignano, tre stelle a Rosignano Solvay */
+@font-face{font-family:"Schibsted Grotesk";src:url(../font/schibsted-grotesk-0.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+mark{background:var(--conf-f,#ffe27a);color:var(--conf-t,#221a00);padding:.05em .35em;font-weight:600;white-space:nowrap;font-style:normal}
+:focus-visible{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.salta{position:fixed;left:16px;top:-90px;z-index:99;background:#111;color:#fff;padding:12px 18px}
+.salta:focus{top:12px}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* modulo: ogni sito ne cambia misure, bordi e colori */
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:var(--m-aria,22px) 20px;align-content:start}
+.modulo>*{grid-column:1/-1}.modulo .mezzo{grid-column:auto}
+.modulo legend,.modulo .campo>label{display:block;font-weight:var(--m-peso,600);padding:0;margin-bottom:9px}
+.scelte{display:flex;flex-wrap:wrap;gap:10px}
+.scelte label{position:relative;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.scelte span{display:block;padding:11px 17px;line-height:1.2;border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);transition:background .2s,color .2s}
+.scelte input:checked+span{background:var(--m-su,#111);color:var(--m-su-t,#fff);border-color:var(--m-su,#111)}
+.scelte input:focus-visible+span{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 14px;background:var(--m-fondo,#fff);color:var(--m-testo,#111);border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);line-height:1.4}
+.campo textarea{min-height:124px;resize:vertical;display:block}
+.campo [aria-invalid=true]{border-color:var(--m-err,#b3261e)}
+.consenso{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.consenso input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--m-su,#111)}
+.errore{color:var(--m-err,#b3261e);font-weight:600;margin-top:7px}
+.modulo>.errore{margin-top:-12px}
+.esito:not(:empty){border-left:4px solid currentColor;padding-left:14px;font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:760px){.modulo{grid-template-columns:1fr}.modulo .mezzo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.invia{justify-content:center}
+.riga{padding-bottom:.17em;margin-bottom:-.17em}
+
+:root{--noce:#2f1c12;--noce2:#4a2f20;--crema:#f6ecdb;--zucca:#e98b2a;--azzurro:#0f6fae;--ink:#24160e;--fuoco:#0f6fae;--conf-f:#ffe3b5;--conf-t:#24160e;--lato:clamp(20px,4vw,76px);--riga:clamp(232px,21vw,400px);--m-fondo:#fff;--m-testo:#24160e;--m-bordo:1.5px solid #24160e;--m-raggio:8px;--m-su:#e98b2a;--m-su-t:#24160e;--m-err:#9c2410}
+body{background:var(--crema);color:var(--ink);font:450 clamp(17.5px,.35vw + 14.5px,20.5px)/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(2.35rem,4.6vw,4.7rem)}
+.tasto{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;background:var(--zucca);color:var(--ink);border:0;border-radius:8px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .25s}.tasto:hover{background:#ffa94d}
+/* marchio e targhetta della chiave: è il menu */
+.marchio{position:absolute;z-index:6;left:var(--lato);top:26px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:-.02em;font-size:1.25rem}
+.chiamata{position:absolute;z-index:6;right:var(--lato);top:14px;color:#24160e;background:var(--crema);border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700}
+.targa{position:fixed;z-index:8;left:var(--lato);bottom:0;width:184px;background:var(--zucca);color:var(--ink);border-radius:18px 18px 0 0;padding:34px 14px 16px;transform:translateY(calc(100% + 40px));transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.targa.su{transform:none}
+.targa::before{content:"";position:absolute;left:50%;top:11px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--crema);box-shadow:inset 0 0 0 2.5px rgba(36,22,14,.55)}
+.targa a{display:block;text-decoration:none;font-weight:600;padding:5px 10px;border-radius:7px;line-height:1.35;font-size:1rem}
+.targa a:hover{background:rgba(255,255,255,.35)}.targa a[aria-current]{background:var(--ink);color:#fff}
+/* la porta */
+.porta{height:250vh;position:relative;background:var(--noce);color:#fff;--fuoco:#fff}
+.vano{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.vano .stanza,.vano .stanza img{position:absolute;inset:0;width:100%;height:100%}.vano .stanza img{object-fit:cover;object-position:46% 50%}
+.vano canvas,.vano .soglia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,72%) 50%;transform-origin:62% 50%;will-change:transform}
+.vano .soglia{z-index:1}.vano canvas{z-index:2;opacity:0}.vano canvas.pronta{opacity:1}
+.vano .detto{position:absolute;z-index:3;left:var(--lato);bottom:clamp(48px,11vh,120px);width:min(39vw,17em * 2)}
+.vano h1{font-size:clamp(3rem,6.3vw,6.6rem)}
+.vano .detto p{margin:22px 0 28px;max-width:25em;font-weight:500}
+.vano .dentro{position:absolute;z-index:3;left:0;bottom:0;right:0;padding:26vh var(--lato) clamp(36px,7vh,76px);background:linear-gradient(0deg,rgba(18,10,5,.82),rgba(18,10,5,.5) 50%,transparent);visibility:hidden;opacity:0}
+.vano .dentro p:first-child{font-size:clamp(2.2rem,4.8vw,5rem);font-weight:700;letter-spacing:-.035em;line-height:1.02;max-width:12em}
+.vano .dentro p+p{margin-top:16px;max-width:34em;font-weight:500}
+/* camere: si scelgono per colore */
+.camere{--c1:#cfe5f3;background:var(--c1);transition:background .8s;padding:clamp(70px,12vh,140px) 0 clamp(60px,10vh,120px)}
+.camere .testa{padding:0 var(--lato);display:flex;flex-wrap:wrap;gap:18px 6vw;align-items:end;justify-content:space-between}
+.camere .testa p{max-width:27em}
+.colori{display:flex;margin:clamp(26px,5vh,50px) 0 0;height:min(66vh,660px);gap:0}
+.colori button{flex:1 1 0;min-width:0;position:relative;border:0;padding:0;background:var(--b);cursor:pointer;overflow:hidden;transition:flex-grow .8s cubic-bezier(.16,1,.3,1);text-align:left}
+.colori button[aria-pressed=true]{flex-grow:7.5}
+.colori img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.colori button[aria-pressed=true] img{opacity:1}
+.colori b{position:absolute;left:50%;bottom:26px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:1.22rem;color:var(--t);font-weight:700;letter-spacing:-.01em;transition:opacity .25s}
+.colori button[aria-pressed=true] b{opacity:0}
+.colori button:focus-visible{outline-offset:-6px}
+.scheda{padding:26px var(--lato) 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:14px 5vw;align-items:start;min-height:9.4rem}
+.scheda h3{font-size:clamp(1.7rem,2.5vw,2.6rem)}
+.scheda .dati{font-weight:600}
+/* una giornata intera, ora per ora */
+.ore{padding:clamp(70px,12vh,140px) var(--lato);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,6vw,110px);align-items:end;background:var(--noce);color:var(--crema);--fuoco:#fff}
+.ore h2{max-width:10em}.ore .fascia{grid-column:1/-1;margin-top:14px}
+.righello{position:relative;height:112px;border-bottom:2px solid var(--crema)}
+.righello i{position:absolute;bottom:0;width:2px;height:12px;background:var(--crema);opacity:.7}.righello i.g{height:24px;opacity:1}
+.righello span{position:absolute;bottom:-34px;transform:translateX(-50%);font-weight:600;font-size:1rem}
+.righello .banco{position:absolute;left:29.17%;width:66.66%;bottom:34px;height:58px;background:var(--zucca);color:var(--ink);border-radius:8px;display:flex;align-items:center;padding:0 18px;font-weight:700;transform-origin:0 50%}
+.righello .notte{position:absolute;left:0;width:27.8%;bottom:34px;height:58px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--crema);display:flex;align-items:center;padding:0 16px;font-weight:600}
+.ore ul{display:grid;gap:0;border-top:1px solid rgba(246,236,219,.4)}.ore li{padding:11px 0;border-bottom:1px solid rgba(246,236,219,.4)}
+.ore figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.ore .righello+p{margin-top:58px;max-width:46em}
+/* dove: la via Aurelia */
+.dove{position:relative}
+.dove>img{width:100%;height:min(82vh,820px);object-fit:cover;object-position:50% 60%}
+.dove .passi{background:var(--crema);margin:-22vh 0 0 var(--lato);position:relative;width:min(700px,calc(100% - 2*var(--lato)));padding:clamp(28px,4.4vw,66px);border-radius:14px 14px 0 0}
+.dove h2{font-size:clamp(2.1rem,3.6vw,3.7rem)}
+.dove dl{margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 24px}
+.dove dt{font-weight:700;font-size:1.45rem;letter-spacing:-.02em;padding:10px 0;white-space:nowrap}.dove dd{padding:14px 0 10px;border-bottom:1px solid rgba(36,22,14,.28)}
+/* prima e dopo */
+.anni{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,7vw,130px);align-items:center;padding:clamp(60px,11vh,130px) var(--lato)}
+.anni p{margin-top:18px;max-width:30em}
+.cursore{position:relative;aspect-ratio:1;max-width:620px;border-radius:14px;overflow:hidden;justify-self:end;width:100%;--v:52%}
+.cursore img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cursore .p{clip-path:inset(0 calc(100% - var(--v)) 0 0)}
+.cursore::after{content:"";position:absolute;top:0;bottom:0;left:var(--v);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.cursore .presa{position:absolute;left:var(--v);top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--zucca);pointer-events:none;z-index:2;display:grid;place-items:center}
+.cursore .presa svg{width:30px}.cursore input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3;touch-action:pan-y}
+.cursore input:focus-visible~.presa{outline:3px solid #fff;outline-offset:3px}
+.cursore span{position:absolute;top:16px;background:#24160e;color:#fff;font-weight:700;padding:7px 13px;border-radius:7px;z-index:1}.cursore .s1{left:16px}.cursore .s2{right:16px}
+/* contatti */
+.arrivi{background:var(--azzurro);color:#fff;--fuoco:#fff;padding:clamp(70px,12vh,140px) var(--lato) 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(34px,6vw,110px);--m-bordo:0 solid;--m-err:#ffd6a3}
+.arrivi .scelte span{box-shadow:inset 0 0 0 1.5px #fff}.arrivi .testo p{margin-top:16px;max-width:28em}
+.tel{display:inline-block;font-weight:700;letter-spacing:-.03em;font-size:clamp(2.1rem,3.6vw,3.8rem);margin-top:22px;text-decoration-thickness:3px;text-underline-offset:9px}
+.arrivi .altri a{display:inline-block;padding:4px 0}
+.piede{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.6);padding:18px 0 0;font-size:.95em;display:grid;gap:4px}
+.barra{display:none}
+@media (min-width:901px){.camere .testa,.scheda{padding-left:var(--riga)}.colori{margin-left:var(--riga)}.ore,.anni,.arrivi{padding-left:var(--riga)}.dove .passi{margin-left:var(--riga);width:min(700px,calc(100% - var(--riga) - var(--lato)))}}
+@media (max-width:900px){
+.targa{display:none}.marchio{left:20px;top:22px}.chiamata{right:16px;top:10px;font-size:1rem}
+.porta{height:230svh}.vano canvas,.vano .soglia{transform-origin:32% 50%}
+.vano .detto{left:20px;right:20px;width:auto;top:86px;bottom:26px;display:flex;flex-direction:column;align-items:flex-start}.vano h1{font-size:clamp(2.7rem,12.6vw,4.4rem)}
+.vano .detto p{margin:auto 0 18px;text-shadow:0 1px 14px rgba(30,16,8,.9)}
+.vano .detto::after{content:"";position:absolute;z-index:-1;left:-20px;right:-20px;bottom:-26px;height:46%;background:linear-gradient(0deg,rgba(30,16,8,.92),rgba(30,16,8,.6) 55%,transparent)}
+.vano .stanza img{object-position:26% 50%}
+.colori{flex-direction:column;height:auto}.colori button{flex:none;height:62px;transition:height .6s cubic-bezier(.16,1,.3,1)}.colori button[aria-pressed=true]{height:62vw}
+.colori b{writing-mode:horizontal-tb;transform:none;left:20px;bottom:17px}
+.scheda{grid-template-columns:minmax(0,1fr);min-height:12.5rem;align-content:start}
+.ore,.anni,.arrivi{grid-template-columns:minmax(0,1fr)}
+.righello{height:104px}.righello .banco,.righello .notte{padding:0 12px;font-size:1rem}.righello .notte{font-size:0}.righello .notte::after{content:"Silenzio";font-size:1rem}.righello .m{display:none}
+.dove>img{height:52svh;object-position:46% 60%}.dove .passi{margin:-60px 20px 0;width:auto;padding:26px 22px}.dove dl{gap:0 16px}.dove dt{font-size:1.25rem}
+.cursore{justify-self:stretch}
+.arrivi{padding-bottom:104px}
+.barra{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--zucca);transform:translateY(105%);transition:transform .35s}.barra.su{transform:none}.barra a{display:flex;align-items:center;justify-content:center;min-height:58px;font-weight:700;color:var(--ink);text-decoration:none}.barra a+a{background:var(--crema)}
+}
+.fermo .porta{height:auto}.fermo .vano{position:relative}.fermo .vano .soglia{transform:none}.fermo .vano .dentro{display:none}

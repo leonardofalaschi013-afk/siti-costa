@@ -1,0 +1,117 @@
+/* Agriturismo Il Cipresso, Vada */
+@font-face{font-family:"Zilla Slab";src:url(../font/zilla-slab-0.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Mulish";src:url(../font/mulish-0.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+mark{background:var(--conf-f,#ffe27a);color:var(--conf-t,#221a00);padding:.05em .35em;font-weight:600;white-space:nowrap;font-style:normal}
+:focus-visible{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.salta{position:fixed;left:16px;top:-90px;z-index:99;background:#111;color:#fff;padding:12px 18px}
+.salta:focus{top:12px}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* modulo: ogni sito ne cambia misure, bordi e colori */
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:var(--m-aria,22px) 20px;align-content:start}
+.modulo>*{grid-column:1/-1}.modulo .mezzo{grid-column:auto}
+.modulo legend,.modulo .campo>label{display:block;font-weight:var(--m-peso,600);padding:0;margin-bottom:9px}
+.scelte{display:flex;flex-wrap:wrap;gap:10px}
+.scelte label{position:relative;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.scelte span{display:block;padding:11px 17px;line-height:1.2;border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);transition:background .2s,color .2s}
+.scelte input:checked+span{background:var(--m-su,#111);color:var(--m-su-t,#fff);border-color:var(--m-su,#111)}
+.scelte input:focus-visible+span{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 14px;background:var(--m-fondo,#fff);color:var(--m-testo,#111);border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);line-height:1.4}
+.campo textarea{min-height:124px;resize:vertical;display:block}
+.campo [aria-invalid=true]{border-color:var(--m-err,#b3261e)}
+.consenso{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.consenso input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--m-su,#111)}
+.errore{color:var(--m-err,#b3261e);font-weight:600;margin-top:7px}
+.modulo>.errore{margin-top:-12px}
+.esito:not(:empty){border-left:4px solid currentColor;padding-left:14px;font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:760px){.modulo{grid-template-columns:1fr}.modulo .mezzo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.invia{justify-content:center}
+.riga{padding-bottom:.17em;margin-bottom:-.17em}
+
+:root{--verde:#25391d;--foglia:#5c7431;--olio:#8a6206;--sabbia:#e7e0aa;--panna:#f8f3e2;--ink:#22301a;--fuoco:#8a6206;--conf-f:#f6e08a;--m-fondo:transparent;--m-testo:#22301a;--m-bordo:2px solid #22301a;--m-raggio:0;--m-su:#25391d;--m-su-t:#fff;--m-err:#9c2a14;--lato:clamp(20px,5vw,92px)}
+body{background:var(--panna);color:var(--ink);font:450 clamp(17.5px,.35vw + 14.5px,21px)/1.55 "Mulish",system-ui,sans-serif}
+h1,h2,h3,.cifra{font-family:"Zilla Slab",Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.022em}
+h2{font-size:clamp(2.5rem,4.9vw,5.1rem)}h3{font-size:clamp(1.9rem,2.7vw,2.8rem)}
+.tasto{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border:0;background:var(--foglia);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:background .25s}.tasto:hover{background:#465a23}
+.testa{position:absolute;z-index:5;top:0;left:0;right:0;padding:20px var(--lato);display:flex;gap:clamp(18px,2.4vw,38px);color:#fff}.testa a{text-decoration:none;font-weight:700;padding:8px 0;text-shadow:0 1px 14px rgba(8,30,60,.55)}.testa a:first-child{margin-right:auto}.testa a:hover{text-decoration:underline;text-underline-offset:6px}
+/* apertura: il cielo sopra, la terra sotto */
+.apre{background:var(--verde);color:#f6f1dc;--fuoco:#fff}
+.apre .cielo{height:62vh;height:62svh;overflow:hidden}.cielo img{width:100%;height:112%;object-fit:cover;object-position:50% 30%}
+.apre .terra{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:5vw;align-items:end;padding:clamp(24px,4.6vh,48px) var(--lato) clamp(34px,6vh,64px);min-height:38vh}
+.apre h1{font-size:clamp(4rem,10.6vw,11.5rem);line-height:.88;letter-spacing:-.045em}.apre p{max-width:27em}.apre .tasto{background:#f6f1dc;color:var(--verde);margin-top:20px}.apre .tasto:hover{background:#fff}
+/* l'anno */
+.anno{padding:clamp(80px,14vh,160px) var(--lato)}
+.anno h2{max-width:12em}
+.calen{margin-top:clamp(34px,6vh,66px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:14px;position:relative}
+.calen .mese{grid-row:1;font-weight:700;padding-bottom:12px;border-bottom:3px solid var(--ink)}
+.calen .barra{height:clamp(64px,10vh,96px);display:flex;align-items:center;padding:0 clamp(12px,1.4vw,24px);font-family:"Zilla Slab",serif;font-weight:600;font-size:clamp(1.2rem,1.7vw,1.8rem);line-height:1.1;text-decoration:none;color:#fff;transform-origin:0 50%}
+.calen .barra span{min-width:0}.calen em{font-style:normal}
+.b1{grid-column:4/10;grid-row:2;background:var(--foglia)}.b2{grid-column:5/10;grid-row:3;background:#b3341f}.b3{grid-column:10/13;grid-row:4;background:var(--verde)}
+.calen .barra:hover{filter:brightness(1.12)}
+/* dall'oliva all'olio */
+.olio{background:var(--sabbia);position:relative}
+.olio .corsa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.olio .scena{position:sticky;top:0;height:100vh;height:100svh;display:flex;justify-content:center}
+.olio canvas,.olio .fermoimg{height:100%;width:auto;aspect-ratio:560/891;max-width:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.olio .passi{padding:0 var(--lato) 0 2vw}
+.olio .passo{min-height:78vh;display:flex;flex-direction:column;justify-content:center}.olio .passo:first-child{min-height:100vh}
+.olio .passo p{margin-top:16px;max-width:25em}
+.filo{position:relative;height:clamp(90px,17vh,190px)}.filo i{position:absolute;left:25%;top:0;bottom:0;width:1.25vh;transform:translateX(-50%);background:#dca92c;transform-origin:50% 0}
+.bottiglie{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}
+.bottiglie img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.bottiglie dl{padding:0 var(--lato) 0 4vw}.bottiglie dl>div{border-top:2px solid var(--olio);padding:12px 0}.bottiglie dt{font-weight:800}.bottiglie dd{margin:0}
+/* frutta */
+.frutta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;padding:clamp(90px,16vh,190px) 0}
+.frutta .t{grid-column:1/6;grid-row:1;padding:0 2vw 0 var(--lato)}.frutta .t p{margin-top:18px}
+.frutta .p1{grid-column:6/13;grid-row:1;width:100%;aspect-ratio:16/9;object-fit:cover}.frutta .p2{grid-column:2/8;grid-row:2;width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:-7vh}.frutta .u{grid-column:8/13;grid-row:2;padding:34px var(--lato) 0 3vw}
+.frutta .u p+p{margin-top:12px}
+/* alloggi */
+.campo-largo{height:58vh;overflow:hidden}.campo-largo img{width:100%;height:114%;object-fit:cover}
+.case{padding:clamp(80px,14vh,160px) var(--lato)}
+.casa{display:grid;gap:clamp(18px,2.6vw,46px);align-items:end;margin-top:clamp(56px,10vh,120px)}
+.casa img{width:100%;object-fit:cover}
+.casa.uno{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}.casa.uno>img{aspect-ratio:3/2}
+.casa.due{grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,5fr)}.casa.due>img:last-child{aspect-ratio:3/2}.casa.due>img{aspect-ratio:3/4;align-self:end}.casa.due .d{align-self:center}
+.casa.tre{grid-template-columns:minmax(0,3.4fr) minmax(0,4.6fr) minmax(0,4fr)}.casa.tre>img{aspect-ratio:3/4}.casa.tre>img+img{aspect-ratio:3/2}
+.casa .d p{margin-top:12px}.casa .d img{margin-top:26px;aspect-ratio:3/2}.casa .cifra{font-size:1.7rem;margin-top:16px}
+/* listino */
+.listino{background:var(--verde);color:#f6f1dc;--fuoco:#fff;--conf-f:#f0d25c;padding:clamp(80px,14vh,160px) var(--lato);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:5vw}
+.listino h2+p{margin-top:18px;max-width:20em}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{position:absolute;clip-path:inset(50%)}
+th,td{text-align:right;padding:clamp(10px,1.6vh,17px) 0;border-bottom:1px solid rgba(246,241,220,.35);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{font-family:"Zilla Slab",serif;font-size:1.25em;border-bottom-width:3px;border-color:#f6f1dc;white-space:normal;vertical-align:bottom}tbody th{font-weight:700}
+.listino ul{margin-top:26px;columns:2;column-gap:5vw}.listino li{break-inside:avoid;padding:7px 0}
+/* contatti */
+.dove{padding:clamp(80px,14vh,160px) var(--lato) 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,110px)}
+.dove .voci{display:grid;gap:6px;justify-items:start;margin-top:24px}.dove .voci .tel{font-family:"Zilla Slab",serif;font-weight:600;font-size:clamp(2rem,3.2vw,3.2rem);line-height:1.1;text-decoration:none}
+.dove .barca{margin-top:34px;width:min(100%,320px);aspect-ratio:4/5;object-fit:cover}
+.piede{grid-column:1/-1;border-top:3px solid var(--ink);padding-top:16px;display:grid;gap:4px;font-size:.94em}
+.barra-tel{display:none}
+@media (max-width:900px){
+.testa a:not(:first-child){display:none}
+.apre .cielo{height:54vh;height:54svh}.apre .terra{grid-template-columns:minmax(0,1fr);gap:16px}
+.calen{grid-template-columns:repeat(12,minmax(0,1fr))}.calen .mese{font-size:16px;overflow:hidden}.calen .mese b,.calen em{display:none}
+.calen .barra{height:74px}.b3{grid-column:6/13;justify-content:flex-end;text-align:right}
+.olio .corsa{grid-template-columns:minmax(0,1fr)}.olio .scena{height:56vh;height:56svh;z-index:2;background:var(--sabbia)}.olio .passi{padding:0 var(--lato)}.olio .passo,.olio .passo:first-child{min-height:58vh;justify-content:flex-start;padding-top:30px}
+.olio .passo:last-child{min-height:38vh}.filo i{left:50%}.filo{height:90px}
+.bottiglie{grid-template-columns:minmax(0,1fr)}.bottiglie dl{padding:26px var(--lato) 60px}.bottiglie img{aspect-ratio:4/3}
+.frutta{display:block;padding:90px 0}.frutta .t,.frutta .u{padding:0 var(--lato)}.frutta .p1{margin:32px 0 0 12vw;width:88vw}.frutta .p2{margin:14px 0 26px;width:74vw}
+.campo-largo{height:38vh}
+.casa.uno,.casa.due,.casa.tre{grid-template-columns:minmax(0,1fr)}.casa.due>img:nth-child(1){display:none}.casa.due>img:last-child{order:-1}.casa.tre>img+img{display:none}.casa.tre>img{width:78%}
+.listino,.dove{grid-template-columns:minmax(0,1fr)}.listino ul{columns:1}table{font-size:16px}thead th{font-size:1em}
+.barra-tel{display:flex;position:fixed;z-index:8;left:0;right:0;bottom:0;background:var(--foglia);color:#fff;font-weight:700;padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);visibility:hidden;transition:transform .35s,visibility .35s}.barra-tel.su{transform:none;visibility:visible}.barra-tel a{flex:1;text-align:center;padding:17px 6px;text-decoration:none}.barra-tel a+a{border-left:1px solid rgba(255,255,255,.4)}
+.piede{padding-bottom:64px}
+}
+@media (min-width:1900px){html{font-size:112%}}
+.fermoimg{display:none}.fermo .olio canvas{display:none}.fermo .fermoimg{display:block}.fermo .olio .passo,.fermo .olio .passo:first-child{min-height:0;padding:40px 0}

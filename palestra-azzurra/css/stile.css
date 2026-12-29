@@ -1,0 +1,74 @@
+/* Palestra Azzurra, Rosignano Solvay */
+@font-face{font-family:"Anton";src:url(../font/anton-0.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo";src:url(../font/archivo-0.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+mark{background:var(--conf-f,#ffe27a);color:var(--conf-t,#221a00);padding:.05em .35em;font-weight:600;white-space:nowrap;font-style:normal}
+:focus-visible{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.salta{position:fixed;left:16px;top:-90px;z-index:99;background:#111;color:#fff;padding:12px 18px}
+.salta:focus{top:12px}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* modulo: ogni sito ne cambia misure, bordi e colori */
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:var(--m-aria,22px) 20px;align-content:start}
+.modulo>*{grid-column:1/-1}.modulo .mezzo{grid-column:auto}
+.modulo legend,.modulo .campo>label{display:block;font-weight:var(--m-peso,600);padding:0;margin-bottom:9px}
+.scelte{display:flex;flex-wrap:wrap;gap:10px}
+.scelte label{position:relative;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.scelte span{display:block;padding:11px 17px;line-height:1.2;border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);transition:background .2s,color .2s}
+.scelte input:checked+span{background:var(--m-su,#111);color:var(--m-su-t,#fff);border-color:var(--m-su,#111)}
+.scelte input:focus-visible+span{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 14px;background:var(--m-fondo,#fff);color:var(--m-testo,#111);border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);line-height:1.4}
+.campo textarea{min-height:124px;resize:vertical;display:block}
+.campo [aria-invalid=true]{border-color:var(--m-err,#b3261e)}
+.consenso{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.consenso input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--m-su,#111)}
+.errore{color:var(--m-err,#b3261e);font-weight:600;margin-top:7px}
+.modulo>.errore{margin-top:-12px}
+.esito:not(:empty){border-left:4px solid currentColor;padding-left:14px;font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:760px){.modulo{grid-template-columns:1fr}.modulo .mezzo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.invia{justify-content:center}
+.riga{padding-bottom:.17em;margin-bottom:-.17em}
+
+:root{--blu:#0757c9;--notte:#06245c;--cielo:#cfe6ff;--giallo:#ffd21f;--fuoco:#ffd21f;--conf-f:#ffd21f;--m-fondo:#fff;--m-testo:#06245c;--m-bordo:2px solid #06245c;--m-su:#06245c;--m-su-t:#fff;--m-err:#a3141c;--lato:clamp(18px,3vw,54px)}
+body{background:var(--blu);color:#fff;font:450 clamp(17.5px,.4vw + 14.5px,22px)/1.5 "Archivo",system-ui,sans-serif}
+h1,h2,.riga-n{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:-.005em}
+.tasto{display:inline-flex;align-items:center;min-height:58px;padding:0 28px;background:var(--giallo);color:var(--notte);border:0;font-weight:750;text-decoration:none;cursor:pointer;transition:background .2s}.tasto:hover{background:#fff}
+/* tabellone */
+.tabellone{height:100vh;height:100svh;min-height:620px;display:grid;grid-template-rows:auto repeat(5,minmax(0,1fr));position:relative}
+.tabellone header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:16px var(--lato)}.tabellone h1{font-size:clamp(1.9rem,3.6vw,3.6rem)}
+.riga-n{position:relative;display:flex;align-items:center;justify-content:space-between;gap:3vw;padding:0 var(--lato);border-top:3px solid #fff;text-decoration:none;overflow:hidden;transition:background .18s,color .18s}
+.riga-n b{font-weight:400;font-size:min(16.4vh,15vw);line-height:1;transition:transform .5s cubic-bezier(.16,1,.3,1)}.riga-n i{font:650 clamp(17px,1.7vw,29px)/1.2 "Archivo",sans-serif;text-transform:none;letter-spacing:-.01em;text-align:right}
+.riga-n:hover,.riga-n:focus-visible{background:var(--giallo);color:var(--notte)}.riga-n:hover b{transform:translateX(3vw)}.riga-n:focus-visible{outline-offset:-7px;outline-color:var(--notte)}
+.tabellone em{font-style:normal}
+/* parole giganti */
+.gig{display:block;font-size:var(--g);line-height:1.06;white-space:nowrap}.gig span{display:inline-block;will-change:transform}
+.pesi{background:var(--notte);--g:min(49vw,92vh);position:relative;padding-top:6vh;overflow:clip}.pesi h2{padding:0 var(--lato);text-align:center;position:relative;z-index:1;margin-bottom:-.2em}
+.pesi .f{position:relative;height:92vh;overflow:hidden}.pesi .f img{width:100%;height:112%;object-fit:cover}.pesi .t{display:grid;grid-template-columns:5fr 7fr;gap:5vw;padding:clamp(50px,9vh,100px) var(--lato) clamp(80px,14vh,150px)}
+.forte{font-size:clamp(1.5rem,2.7vw,2.9rem);line-height:1.22;letter-spacing:-.025em;font-weight:650}
+.corsi{background:var(--giallo);color:var(--notte);--fuoco:#06245c;--g:38.5vw;padding:clamp(60px,10vh,110px) 0 0}.corsi h2{padding:0 var(--lato)}
+.corsi .d{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:end;margin-top:5vh}.corsi .d img{width:100%;height:78vh;object-fit:cover;object-position:50% 60%}.corsi .d div{padding:0 var(--lato) clamp(40px,8vh,90px) 5vw}.corsi .d p+p{margin-top:16px}
+.danza{position:relative;background:#000;--g:35vw;overflow:clip}.danza .f{height:min(112vh,68vw)}.danza img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}.danza h2{text-align:center;margin-top:-.72em;position:relative}.danza .t{display:flex;gap:6vw;justify-content:flex-end;padding:30px var(--lato) clamp(70px,13vh,140px)}.danza .t p{max-width:21em}
+.yoga{background:var(--cielo);color:var(--notte);--fuoco:#06245c;--g:min(40vw,76vh);min-height:125vh;display:grid;align-content:center;justify-items:center;text-align:center;gap:5vh;padding:14vh var(--lato);overflow:clip}.yoga p{max-width:24em}
+.afa{background:#fff;color:var(--notte);--fuoco:#06245c;--g:min(46vw,88vh);display:grid;grid-template-columns:auto minmax(0,1fr);gap:5vw;align-items:end;padding:clamp(80px,14vh,150px) var(--lato)}.afa p{font-size:clamp(1.3rem,1.9vw,2.1rem);line-height:1.4;max-width:21em}.afa p+p{margin-top:.8em}
+.club{padding:clamp(90px,17vh,190px) var(--lato);display:grid;grid-template-columns:7fr 5fr;gap:6vw}.club h2{font-size:clamp(3.4rem,9.5vw,11rem)}.club .forte{margin-bottom:24px}.club div p+p{margin-top:16px}.club div{align-self:end}
+.vieni{background:var(--cielo);color:var(--notte);--fuoco:#06245c;padding:clamp(80px,14vh,150px) var(--lato) 34px;display:grid;grid-template-columns:5fr 6fr;gap:6vw}.vieni h2{font-size:clamp(3.4rem,8vw,9rem)}.vieni .n{display:block;font:650 clamp(1.8rem,3.2vw,3.2rem)/1.2 "Archivo",sans-serif;margin:30px 0 12px;letter-spacing:-.03em}.vieni .v p+p{margin-top:8px}
+.piede{grid-column:1/-1;border-top:3px solid;padding-top:16px;display:grid;gap:4px;font-size:.88em}
+.barra{position:fixed;z-index:9;right:18px;bottom:18px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;box-shadow:0 0 0 2px var(--notte)}.barra.su{opacity:1;visibility:visible}
+@media (max-width:760px){
+.tabellone h1{font-size:8.6vw}.tabellone em{display:none}.tabellone header .tasto{min-height:46px;padding:0 16px}.riga-n b{font-size:min(14.2vh,21vw)}.riga-n i{max-width:9em;font-size:17px}
+.pesi .t,.corsi .d,.afa,.club,.vieni{grid-template-columns:minmax(0,1fr);gap:28px}.pesi .f{height:58vh}
+.corsi .d{gap:0;margin-top:3vh}.corsi .d div{order:-1;padding:0 var(--lato) 40px}.corsi .d img{height:52vh}
+.danza .f{height:64vw}.danza .t{flex-direction:column;gap:16px}.yoga{min-height:88vh}.afa{--g:58vw}.vieni{gap:44px;padding-bottom:100px}
+.barra{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));justify-content:center}
+}

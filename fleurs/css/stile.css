@@ -1,0 +1,113 @@
+/* FLEURS di Laura D’Ecclesia, fiori a Rosignano Marittimo */
+@font-face{font-family:"Playfair Display";src:url(../font/playfair-display-0.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Figtree";src:url(../font/figtree-0.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+mark{background:var(--conf-f,#ffe27a);color:var(--conf-t,#221a00);padding:.05em .35em;font-weight:600;white-space:nowrap;font-style:normal}
+:focus-visible{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.salta{position:fixed;left:16px;top:-90px;z-index:99;background:#111;color:#fff;padding:12px 18px}
+.salta:focus{top:12px}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* modulo: ogni sito ne cambia misure, bordi e colori */
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:var(--m-aria,22px) 20px;align-content:start}
+.modulo>*{grid-column:1/-1}.modulo .mezzo{grid-column:auto}
+.modulo legend,.modulo .campo>label{display:block;font-weight:var(--m-peso,600);padding:0;margin-bottom:9px}
+.scelte{display:flex;flex-wrap:wrap;gap:10px}
+.scelte label{position:relative;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.scelte span{display:block;padding:11px 17px;line-height:1.2;border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);transition:background .2s,color .2s}
+.scelte input:checked+span{background:var(--m-su,#111);color:var(--m-su-t,#fff);border-color:var(--m-su,#111)}
+.scelte input:focus-visible+span{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 14px;background:var(--m-fondo,#fff);color:var(--m-testo,#111);border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);line-height:1.4}
+.campo textarea{min-height:124px;resize:vertical;display:block}
+.campo [aria-invalid=true]{border-color:var(--m-err,#b3261e)}
+.consenso{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.consenso input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--m-su,#111)}
+.errore{color:var(--m-err,#b3261e);font-weight:600;margin-top:7px}
+.modulo>.errore{margin-top:-12px}
+.esito:not(:empty){border-left:4px solid currentColor;padding-left:14px;font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:760px){.modulo{grid-template-columns:1fr}.modulo .mezzo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.invia{justify-content:center}
+.riga{padding-bottom:.17em;margin-bottom:-.17em}
+
+:root{--crema:#f1e9df;--carta:#fffaf3;--vino:#7d2540;--rosa:#e58aa0;--foglia:#2f4b33;--ink:#2b1a1d;
+--fuoco:#7d2540;--m-fondo:#fff;--m-testo:#2b1a1d;--m-bordo:0 solid transparent;--m-su:#7d2540;--m-su-t:#fff;--m-err:#a3121f;
+--lato:clamp(20px,4.4vw,72px)}
+body{background:var(--crema);color:var(--ink);font:450 clamp(17px,.35vw + 14px,20px)/1.62 "Figtree",system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:-.015em;line-height:1.04}
+h2{font-size:clamp(2.4rem,4.4vw,4.3rem);color:var(--vino)}
+h3{font-size:clamp(1.45rem,1.9vw,1.85rem);line-height:1.15}
+.fiorire{display:grid;grid-template-columns:clamp(190px,17vw,260px) minmax(0,1fr) clamp(360px,44vw,820px);padding-left:var(--lato);position:relative}
+/* etichetta appesa */
+.etichetta{position:sticky;top:0;align-self:start;z-index:5;width:clamp(176px,15vw,214px);padding-top:clamp(56px,11vh,104px);transform-origin:50% 0}
+.etichetta .filo{position:absolute;left:50%;top:0;height:clamp(76px,calc(11vh + 20px),124px);width:1.5px;background:var(--vino);z-index:2}
+.cartellino{background:var(--carta);padding:42px 20px 18px;clip-path:polygon(24% 0,76% 0,100% 30px,100% 100%,0 100%,0 30px);position:relative}
+.cartellino::before{content:"";position:absolute;left:50%;top:13px;width:13px;height:13px;border-radius:50%;background:var(--crema);transform:translateX(-50%);box-shadow:0 0 0 2.5px var(--vino)}
+.nome{display:block;text-decoration:none;text-align:center;font:500 1.72rem/1 "Playfair Display",serif;letter-spacing:.05em;color:var(--vino)}
+.nome small{display:block;font:500 .84rem/1.3 "Figtree",sans-serif;letter-spacing:0;margin-top:7px;color:var(--ink)}
+.cartellino ul{margin-top:16px}
+.cartellino li a{display:block;text-decoration:none;padding:9px 0;font-size:.98rem;font-weight:550;text-align:center;border-radius:3px}
+.cartellino li a:hover,.cartellino [aria-current]{color:var(--vino);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.colonna{padding:0 0 0 clamp(20px,4vw,70px);position:relative;z-index:3}
+.colonna section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:14vh 0}
+.colonna h1{font-size:clamp(3.5rem,7.9vw,8.4rem);line-height:.92;color:var(--vino);margin-right:-2.1em;letter-spacing:-.03em}
+.colonna .apre{margin:28px 0 30px;font-size:1.13em;max-width:25em}
+.tasto{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:0;background:var(--vino);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;align-self:flex-start;transition:background .25s;border-radius:2px}
+.tasto:hover{background:#571529}
+.colonna h2{max-width:9.5em}
+.colonna h2+p{margin-top:20px;max-width:27em}
+.sfalsati{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,3vw,52px);margin-top:42px}
+.sfalsati li{padding-top:14px;border-top:1.5px solid var(--vino);margin-bottom:34px}
+.sfalsati li:nth-child(even){margin-top:74px}
+.sfalsati mark{white-space:normal}.sfalsati p{margin-top:7px;font-size:.98em}
+.fiore{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;align-self:start;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.fiore picture,.fiore img,.fiore canvas{position:absolute;inset:0;width:100%;height:100%}
+.fiore img,.fiore canvas{object-fit:cover;object-position:70% 50%}
+.fiore canvas{opacity:0}.fiore canvas.pronta{opacity:1}
+.ordina{background:var(--foglia);color:#fbf6ea;padding:clamp(80px,13vh,150px) var(--lato);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(36px,7vw,120px);--fuoco:#fff}
+.ordina h2{color:#fbf6ea}
+.ordina ol{counter-reset:g}
+.ordina li{display:grid;grid-template-columns:clamp(110px,13vw,200px) 1fr;gap:8px 28px;padding:22px 0;border-top:1.5px solid rgba(251,246,234,.45);align-items:baseline}
+.ordina li p:first-child{font-weight:600}
+.ordina .foto{margin-top:26px;font-size:.96em}
+.biglietto{background:var(--vino);color:#fff;padding:clamp(70px,12vh,140px) var(--lato) 0;--fuoco:#fff}
+.biglietto .foglio{--fuoco:#7d2540;background:var(--carta);color:var(--ink);max-width:1240px;margin:0 auto;padding:clamp(28px,4.6vw,72px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(34px,6vw,96px);box-shadow:0 30px 60px -26px rgba(30,0,12,.6)}
+.biglietto h2{margin-bottom:20px}
+.grande{display:inline-block;margin:26px 0 8px;font:500 clamp(2.1rem,3.4vw,3.2rem)/1 "Playfair Display",serif;color:var(--vino);text-decoration-thickness:2px;text-underline-offset:9px;font-variant-numeric:lining-nums}
+.campo input,.campo select,.campo textarea{border-bottom:2px solid var(--ink);background:#fff}
+.scelte span{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:30px}
+.campo [aria-invalid=true]{border-bottom-color:#a3121f}
+.piede{max-width:1240px;margin:0 auto;padding:34px 0 38px;font-size:.95rem;display:grid;gap:5px}
+.barra{display:none}
+@media (max-width:1080px) and (min-width:761px){.fiorire{grid-template-columns:minmax(0,1fr) 40vw}.etichetta{position:absolute;left:var(--lato);top:0;padding-top:34px}.etichetta ul{display:none}.etichetta .filo{height:54px}.cartellino{padding-bottom:22px}.colonna{padding-left:0}.colonna section:first-child{padding-top:230px}.sfalsati{grid-template-columns:1fr}.sfalsati li:nth-child(even){margin-top:0}}
+@media (max-width:760px){
+.fiorire{display:flex;flex-direction:column;padding:0}
+.etichetta{position:absolute;top:0;left:16px;width:138px;padding-top:26px;z-index:6}.etichetta .filo{height:42px}.etichetta ul{display:none}.cartellino{padding:32px 10px 13px;clip-path:polygon(24% 0,76% 0,100% 22px,100% 100%,0 100%,0 22px)}.cartellino::before{top:9px;width:10px;height:10px}.nome{font-size:1.3rem}.nome small{font-size:.76rem}
+.fiore{position:sticky;top:0;z-index:4;order:-1;align-self:stretch;flex:none;height:47vh;height:47svh;background:var(--crema);-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.fiore img,.fiore canvas{object-position:50% 40%}
+.colonna{padding:0 20px}
+.colonna section{min-height:0;padding:8px 0 96px}
+.colonna section:first-child{min-height:53svh;padding:0 0 70px;justify-content:flex-start}
+.colonna h1{font-size:clamp(3.3rem,17.5vw,5rem);margin-right:0}
+.colonna .apre{margin:18px 0 22px;font-size:1.04em}
+.sfalsati{grid-template-columns:1fr;margin-top:30px}.sfalsati li{margin-bottom:24px}.sfalsati li:nth-child(even){margin-top:0;margin-left:42px}
+.ordina{grid-template-columns:1fr}.ordina li{grid-template-columns:1fr}
+.biglietto{padding-left:10px;padding-right:10px;padding-top:44px}.biglietto .foglio{grid-template-columns:1fr;padding:34px 20px}
+.piede{padding:28px 12px 108px}
+.barra{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:var(--carta);border-top:2px solid var(--vino);padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);transition:transform .35s}.barra.su{transform:none}
+.barra a{display:flex;align-items:center;justify-content:center;min-height:58px;text-decoration:none;font-weight:650;color:var(--vino)}.barra a:first-child{background:var(--vino);color:#fff}
+}
+@media (min-width:761px) and (max-height:620px){.colonna h1{font-size:min(7.9vw,19vh)}.colonna section{padding:60px 0}.etichetta{padding-top:24px}.etichetta .filo{height:44px}.cartellino li a{padding:4px 0}}
+@media (min-width:1900px){html{font-size:118%}}
+@media (prefers-reduced-motion:reduce){.fiore canvas{display:none}}

@@ -1,0 +1,117 @@
+/* Elba Hotel, Rosignano Solvay */
+@font-face{font-family:"Federo";src:url(../font/federo-0.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../font/instrument-sans-0.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+mark{background:var(--conf-f,#ffe27a);color:var(--conf-t,#221a00);padding:.05em .35em;font-weight:600;white-space:nowrap;font-style:normal}
+:focus-visible{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.salta{position:fixed;left:16px;top:-90px;z-index:99;background:#111;color:#fff;padding:12px 18px}
+.salta:focus{top:12px}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* modulo: ogni sito ne cambia misure, bordi e colori */
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:var(--m-aria,22px) 20px;align-content:start}
+.modulo>*{grid-column:1/-1}.modulo .mezzo{grid-column:auto}
+.modulo legend,.modulo .campo>label{display:block;font-weight:var(--m-peso,600);padding:0;margin-bottom:9px}
+.scelte{display:flex;flex-wrap:wrap;gap:10px}
+.scelte label{position:relative;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.scelte span{display:block;padding:11px 17px;line-height:1.2;border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);transition:background .2s,color .2s}
+.scelte input:checked+span{background:var(--m-su,#111);color:var(--m-su-t,#fff);border-color:var(--m-su,#111)}
+.scelte input:focus-visible+span{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 14px;background:var(--m-fondo,#fff);color:var(--m-testo,#111);border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);line-height:1.4}
+.campo textarea{min-height:124px;resize:vertical;display:block}
+.campo [aria-invalid=true]{border-color:var(--m-err,#b3261e)}
+.consenso{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.consenso input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--m-su,#111)}
+.errore{color:var(--m-err,#b3261e);font-weight:600;margin-top:7px}
+.modulo>.errore{margin-top:-12px}
+.esito:not(:empty){border-left:4px solid currentColor;padding-left:14px;font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:760px){.modulo{grid-template-columns:1fr}.modulo .mezzo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.invia{justify-content:center}
+.riga{padding-bottom:.17em;margin-bottom:-.17em}
+
+:root{--rosa:#f6bcc6;--crema:#fff6ec;--ink:#2b1c33;--blu:#1c4a94;--rosso:#a9121d;--giallo:#f6c62d;--lilla:#cbb6d6;
+--fuoco:#1c4a94;--conf-f:#f6d558;--m-fondo:#fff;--m-testo:#2b1c33;--m-bordo:2px solid #2b1c33;--m-raggio:0;--m-su:#1c4a94;--m-su-t:#fff;--m-err:#a3121b;--lato:clamp(20px,4vw,68px)}
+body{background:var(--crema);color:var(--ink);font:450 clamp(17.5px,.4vw + 14.5px,21px)/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2,.anno,.targhe a,.titolino{font-family:"Federo",Georgia,serif;font-weight:400;line-height:1.02}
+h2{font-size:clamp(2.4rem,4.9vw,5rem)}
+.tasto{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border:0;background:var(--blu);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;border-radius:0 0 27px 27px;transition:background .25s}.tasto:hover{background:#12336b}
+/* gli anni in fila, in alto */
+.anni{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff;--fuoco:#fff;display:flex;align-items:stretch;padding:0 var(--lato);min-height:58px}
+.anni ol{display:flex;gap:clamp(14px,2.2vw,38px)}
+.anni a{display:flex;align-items:center;height:100%;min-height:58px;text-decoration:none;font-weight:500;border-bottom:4px solid transparent;border-top:4px solid transparent}
+.anni ol a{font-family:"Federo",serif;font-size:1.22em}
+.anni [aria-current]{border-bottom-color:var(--giallo)}
+.anni .altre{margin-left:auto;display:flex;gap:clamp(14px,2vw,34px)}
+/* apertura: la villa ritagliata sul rosa */
+.villa{background:var(--rosa);height:calc(100vh - 58px);height:calc(100svh - 58px);min-height:560px;position:relative;overflow:hidden}
+.villa h1{font-size:clamp(3rem,8.6vw,9.4rem);letter-spacing:-.02em;padding:clamp(18px,4.4vh,46px) var(--lato) 0;color:var(--ink)}
+.villa .di{position:absolute;left:var(--lato);bottom:clamp(30px,7vh,76px);width:min(23em,27vw)}
+.villa .di p{margin-bottom:22px}
+.villa .casa{position:absolute;right:-1.5vw;bottom:-3vh;width:min(66vw,118vh);height:auto;max-width:none}
+/* la vetrata si colora */
+.album{position:relative;height:420vh;background:var(--lilla)}
+.album .segno{position:absolute;left:0;width:1px;height:1px}
+.tavolo{position:sticky;top:58px;height:calc(100vh - 58px);height:calc(100lvh - 58px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,6vw,120px);padding:0 var(--lato);overflow:hidden}
+.vetrata{width:min(100%,76vh);justify-self:center;filter:drop-shadow(0 26px 26px rgba(43,28,51,.36))}
+.v{fill-opacity:0;vector-effect:none}.cielo{fill:#cfe6f5}.corona{fill:#f9cb2b}.sole{fill:#d8222b}.fondo{fill:#1667a8}.onda3{fill:#2e8fc9}.onda2{fill:#69bde3}.onda1{fill:#f4f7f6}
+.senza .v{fill-opacity:1}
+.fatti{position:relative;height:min(62vh,520px)}
+.fatto{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.fatto .anno{font-size:clamp(4.4rem,10.5vw,11rem);color:var(--rosso);line-height:.95}
+.fatto h2{font-size:clamp(1.9rem,3vw,3.1rem);margin:12px 0 14px}
+.fatto p:last-child{max-width:27em}
+/* pagine doppie d'album */
+.camere{padding:clamp(80px,14vh,160px) var(--lato)}
+.camere .testa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(34px,6vh,70px)}
+.doppia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;box-shadow:0 20px 40px -22px rgba(43,28,51,.6);position:relative}
+.doppia::after{content:"";position:absolute;inset:0 calc(50% - 50px);background:linear-gradient(90deg,transparent,rgba(43,28,51,.2) 49%,rgba(43,28,51,.26) 51%,transparent);pointer-events:none}
+.pag{padding:clamp(22px,3.4vw,58px);display:grid;gap:clamp(18px,2vw,32px);align-content:center}
+.pag img{width:100%;border:9px solid #fff;box-shadow:0 2px 10px rgba(43,28,51,.4)}
+.pag .storta{width:62%;transform:rotate(-2.2deg)}.pag .destra{justify-self:end;transform:rotate(1.8deg)}
+.pag.due{grid-template-rows:auto auto}
+.voci li{display:grid;grid-template-columns:8.6em 1fr;gap:16px;padding:13px 0;border-top:2px solid var(--ink)}.voci b{font-weight:650}
+.salotto{position:relative}.salotto img{width:100%;height:min(74vh,720px);object-fit:cover}
+.salotto p{position:absolute;left:0;bottom:0;background:var(--giallo);padding:14px 22px 14px var(--lato);max-width:92%;font-weight:550}
+/* appartamenti */
+.case{background:var(--rosa);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.case>img{width:100%;height:100%;object-fit:cover;min-height:70vh}
+.case .dentro{padding:clamp(70px,12vh,140px) var(--lato) clamp(70px,12vh,140px) clamp(26px,5vw,90px)}
+.case h2+p{margin:18px 0 32px;max-width:32em}
+.residenza{border-top:2px solid var(--ink);padding:20px 0 24px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:6px 28px}
+.titolino{font-size:1.9rem}
+.mare{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,110px);padding:clamp(80px,14vh,150px) var(--lato);align-items:start}
+.mare img{width:100%}.mare figcaption{margin-top:10px;font-size:.92em}
+.mare .voci{margin-top:28px}
+/* scrivi */
+.scrivi{background:var(--blu);color:#fff;--fuoco:#fff;padding:clamp(76px,13vh,150px) var(--lato) 30px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,110px)}
+.scrivi .modulo{background:var(--crema);color:var(--ink);padding:clamp(22px,3vw,46px);--fuoco:var(--blu)}
+.scrivi h2+p{margin:18px 0 26px;max-width:25em}.grande{display:inline-block;font-family:"Federo",serif;font-size:clamp(2.4rem,4.4vw,4.3rem);line-height:1;color:var(--giallo);text-decoration-thickness:2px;text-underline-offset:9px;margin-bottom:20px}
+.piede{grid-column:1/-1;border-top:2px solid #fff;padding-top:18px;font-size:.94em;display:grid;gap:4px}
+.barra{display:none}
+@media (max-width:900px){
+.anni{padding:0 14px;justify-content:space-between}.anni ol{gap:0;flex:1;justify-content:space-between}.anni .altre{display:none}.anni ol a{padding:0 6px;font-size:1.08em}
+.villa{min-height:600px}.villa h1{font-size:clamp(3.3rem,17vw,7rem);padding-top:26px}.villa .di{position:static;width:auto;padding:18px var(--lato) 0}.villa .di p{margin-bottom:18px;max-width:20em}
+.villa .casa{width:138vw;right:-34vw;bottom:-1vh}
+.album{height:380vh}.tavolo{grid-template-columns:minmax(0,1fr);align-content:start;gap:18px;padding-top:22px}.vetrata{width:min(78vw,40vh)}.fatti{height:auto;align-self:stretch;min-height:44vh}.fatto{justify-content:flex-start}.fatto .anno{font-size:clamp(3.9rem,20vw,6rem)}.fatto h2{margin:6px 0 8px}
+.camere .testa,.case,.mare,.scrivi{grid-template-columns:minmax(0,1fr)}
+.doppia{grid-template-columns:minmax(0,1fr)}.doppia::after{display:none}.pag{padding:20px}.pag .storta{width:80%}
+.voci li{grid-template-columns:minmax(0,1fr);gap:0}
+.salotto img{height:52vh;object-position:72% 50%}.salotto p{position:static;max-width:none;padding:14px var(--lato)}
+.case .dentro{padding:56px var(--lato) 70px}.case>img{height:60vh;min-height:0}.residenza{grid-template-columns:minmax(0,1fr)}
+.piede{padding-bottom:84px}
+.barra{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;transform:translateY(105%);transition:transform .35s;padding-bottom:env(safe-area-inset-bottom);background:var(--rosso)}.barra.su{transform:none}.barra a{display:flex;align-items:center;justify-content:center;min-height:58px;color:#fff;font-weight:600;text-decoration:none}.barra a+a{background:var(--giallo);color:var(--ink)}
+}
+@media (min-width:901px) and (max-height:640px){.villa h1{font-size:min(8.6vw,17vh)}.fatto .anno{font-size:min(10vw,20vh)}}
+@media (min-width:1900px){html{font-size:112%}}
+.senza.album{height:auto}.senza .tavolo{position:static;height:auto;padding-block:80px;overflow:visible}.senza .fatti{height:auto}.senza .fatto{position:static;margin-bottom:44px}.senza .segno{display:none}

@@ -1,0 +1,132 @@
+/* Hotel Pensione Signorini, Castiglioncello */
+@font-face{font-family:"EB Garamond";src:url(../font/eb-garamond-0.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(../font/eb-garamond-1.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+mark{background:var(--conf-f,#ffe27a);color:var(--conf-t,#221a00);padding:.05em .35em;font-weight:600;white-space:nowrap;font-style:normal}
+:focus-visible{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.salta{position:fixed;left:16px;top:-90px;z-index:99;background:#111;color:#fff;padding:12px 18px}
+.salta:focus{top:12px}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* modulo: ogni sito ne cambia misure, bordi e colori */
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:var(--m-aria,22px) 20px;align-content:start}
+.modulo>*{grid-column:1/-1}.modulo .mezzo{grid-column:auto}
+.modulo legend,.modulo .campo>label{display:block;font-weight:var(--m-peso,600);padding:0;margin-bottom:9px}
+.scelte{display:flex;flex-wrap:wrap;gap:10px}
+.scelte label{position:relative;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.scelte span{display:block;padding:11px 17px;line-height:1.2;border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);transition:background .2s,color .2s}
+.scelte input:checked+span{background:var(--m-su,#111);color:var(--m-su-t,#fff);border-color:var(--m-su,#111)}
+.scelte input:focus-visible+span{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 14px;background:var(--m-fondo,#fff);color:var(--m-testo,#111);border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);line-height:1.4}
+.campo textarea{min-height:124px;resize:vertical;display:block}
+.campo [aria-invalid=true]{border-color:var(--m-err,#b3261e)}
+.consenso{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.consenso input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--m-su,#111)}
+.errore{color:var(--m-err,#b3261e);font-weight:600;margin-top:7px}
+.modulo>.errore{margin-top:-12px}
+.esito:not(:empty){border-left:4px solid currentColor;padding-left:14px;font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:760px){.modulo{grid-template-columns:1fr}.modulo .mezzo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.invia{justify-content:center}
+.riga{padding-bottom:.17em;margin-bottom:-.17em}
+
+:root{--carta:#f4eddd;--foglio:#fbf7ec;--ink:#23231c;--verde:#1f4a3d;--corallo:#a8432b;
+--fuoco:#a8432b;--conf-f:#f2d98c;--m-fondo:#fbf7ec;--m-testo:#23231c;--m-bordo:0 solid;--m-su:#1f4a3d;--m-su-t:#fff;--m-err:#9a2413;--m-peso:500;
+--lato:clamp(22px,9vw,170px)}
+body{background:var(--carta);color:var(--ink);font:450 clamp(19.5px,.5vw + 15.5px,24px)/1.5 "EB Garamond",Georgia,serif}
+h1,h2,h3{font-weight:500;line-height:1.02;letter-spacing:-.015em}
+h2{font-size:clamp(2.5rem,4.6vw,4.7rem)}
+h2 em,h1 em{font-style:italic;font-weight:450}
+/* indice a margine, coi numeri di pagina */
+.margine{position:fixed;z-index:8;right:clamp(14px,2vw,34px);top:50%;transform:translateY(-50%);font-size:1.02rem;text-align:right;background:var(--carta);padding:12px 12px 12px 4px}
+.margine a{position:relative;display:flex;justify-content:flex-end;gap:12px;padding:6px 0;text-decoration:none;line-height:1.2}
+.margine a span{position:absolute;right:100%;white-space:nowrap;opacity:0;transition:opacity .25s;background:var(--carta);padding:6px 10px;margin-top:-6px;pointer-events:none}
+.margine a:hover span,.margine a:focus-visible span,.margine [aria-current] span{opacity:1}
+.margine b{font-weight:500;min-width:1.6em;border-bottom:1.5px solid transparent}
+.margine [aria-current] b{border-color:var(--corallo);color:var(--corallo)}
+.tasto{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:0;background:var(--verde);color:#fff;text-decoration:none;font-weight:500;cursor:pointer;transition:background .25s}.tasto:hover{background:#12332a}
+.folio{display:block;text-align:center;font-size:1.02rem}
+/* frontespizio */
+.front{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;padding:26px var(--lato) 24px}
+.front h1{font-size:clamp(3rem,7.3vw,7.6rem);line-height:.96;align-self:end;margin-top:2vh}
+.front figure{width:min(260px,44vw);margin:clamp(28px,4.6vh,46px) 0 clamp(20px,3vh,32px)}
+.front figure img{width:100%;height:clamp(200px,36vh,340px);object-fit:cover;object-position:50% 60%}
+.front .sotto{max-width:27em;margin-bottom:18px}
+.casa{font-size:1.16rem;text-decoration:none}
+/* indice */
+.indice{padding:clamp(70px,12vh,130px) var(--lato);background:var(--foglio)}
+.indice .due{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,6vw,110px)}
+.indice h3{font-style:italic;font-weight:450;font-size:1.5rem;margin:26px 0 4px}.indice h3:first-child{margin-top:0}
+.indice li{display:flex;align-items:baseline;gap:9px;padding:6px 0}
+.indice li b{font-weight:500;font-size:1.18em}
+.indice li i{flex:1;border-bottom:2px dotted rgba(35,35,28,.5);transform:translateY(-4px)}
+.indice li span{text-align:right}
+.indice .nota{margin-top:20px;max-width:19em}
+/* il libro */
+.libro{height:330vh;position:relative;background:var(--verde)}
+.leggio{position:sticky;top:0;height:100vh;height:100lvh;display:grid;place-items:center;overflow:hidden;perspective:2600px}
+.tomo{position:relative;width:min(80vw,calc(82vh*1.5));aspect-ratio:3/2;transform-style:preserve-3d;filter:drop-shadow(0 28px 34px rgba(5,20,15,.5))}
+.tomo::before{content:"";position:absolute;inset:-7px -11px;background:#0f2c24;border-radius:5px;transform:translateZ(-3px)}
+.foglio{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.faccia{position:absolute;inset:0;background:var(--foglio);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.faccia::after{content:"";position:absolute;inset:0;pointer-events:none}
+.retro{transform:rotateY(180deg)}
+.fronte::after{background:linear-gradient(90deg,rgba(60,45,20,.34),rgba(60,45,20,.06) 9%,transparent 18%)}
+.retro::after{background:linear-gradient(270deg,rgba(60,45,20,.34),rgba(60,45,20,.06) 9%,transparent 18%)}
+.ferma{position:absolute;top:0;left:0;width:50%;height:100%}
+.faccia img{width:100%;height:100%;object-fit:cover}
+.testo{height:100%;padding:9% 11% 7%;display:flex;flex-direction:column}
+.testo h3{font-size:clamp(2.6rem,5.2vw,5.4rem);font-style:italic;font-weight:450;margin-top:auto}
+.testo .tipo{margin:12px 0 14px;color:var(--corallo);font-weight:500}
+.testo .folio{margin-top:auto;padding-top:12px}
+.cenni{position:absolute;z-index:3;left:0;right:0;bottom:2.4vh;text-align:center;color:#fff;font-size:1.05rem}
+/* inverno */
+.inverno{background:#14201d;color:#f6efdf;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);--fuoco:#fff}
+.inverno figure img{width:100%;height:100%;object-fit:cover}
+.inverno .dentro{padding:clamp(70px,13vh,150px) var(--lato) clamp(70px,13vh,150px) clamp(28px,6vw,110px)}
+.inverno h2+p{margin-top:20px;max-width:27em}
+.inverno dl{margin-top:34px}.inverno dl div{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:16px 0;border-top:1px solid rgba(246,239,223,.45)}.inverno dt{font-size:1.25em}.inverno .euro{font-size:1.6em;line-height:1.1}.inverno dd+dd{grid-column:1/-1}
+.inverno .nota{margin-top:18px}
+/* caletta */
+.caletta{padding:clamp(76px,13vh,150px) 0 0}
+.caletta .righe{padding:0 var(--lato);columns:2;column-gap:clamp(34px,6vw,110px)}
+.caletta .righe p{break-inside:avoid;margin-bottom:.7em}
+.caletta h2{padding:0 var(--lato);margin-bottom:34px;max-width:12em}
+.caletta .foto{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,7fr) minmax(0,2fr);gap:22px;align-items:end;margin-top:50px}
+.caletta .foto img{width:100%}
+.scrivi{padding:clamp(76px,13vh,150px) var(--lato) 34px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,110px)}
+.scrivi h2+p{margin:20px 0 0}.grande{display:inline-block;font-size:clamp(2.2rem,3.8vw,3.7rem);line-height:1;margin:26px 0 20px;text-decoration-color:var(--corallo);text-decoration-thickness:2px;text-underline-offset:9px}
+.campo input,.campo select,.campo textarea{border-bottom:1.5px solid var(--ink)}
+.scelte span{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.piede{grid-column:1/-1;border-top:1.5px solid var(--ink);padding-top:18px;font-size:1.02rem;display:grid;gap:4px}
+.barra{display:none}
+.scorri{display:none}
+@media (max-width:900px){
+.margine{display:none}:root{--lato:22px}
+.front h1{font-size:clamp(3rem,14.4vw,6rem)}.front figure img{height:34vh}
+.indice .due{grid-template-columns:1fr}
+.libro{height:auto;padding:54px 0 60px}.leggio{position:static;height:auto;display:block;place-items:normal;perspective:none;overflow:visible}.cenni{display:none}
+.scorri{display:block;color:#fff;padding:0 22px 18px}
+.tomo{width:auto;aspect-ratio:auto;filter:none;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 8px;transform-style:flat;scrollbar-width:none}.tomo::before{display:none}
+.pagina-t{flex:0 0 82vw;scroll-snap-align:center;background:var(--foglio)}
+.pagina-t img{width:100%;height:46vh;object-fit:cover}.pagina-t .testo{height:auto;padding:22px 22px 24px;color:var(--ink)}.pagina-t h3{font-size:3rem}.pagina-t .folio{padding-top:16px}
+.ferma,.foglio{display:none}
+.inverno{grid-template-columns:1fr}.inverno figure img{height:62vh}.inverno .dentro{padding:44px 22px 76px}
+.caletta .righe{columns:1}.caletta .foto{grid-template-columns:1fr 1fr;gap:12px}.caletta .foto img:nth-child(2){grid-column:1/-1;grid-row:1}.caletta .foto img:nth-child(1),.caletta .foto img:nth-child(3){height:62vw;object-fit:cover}
+.scrivi{grid-template-columns:1fr}.piede{padding-bottom:88px}
+.barra{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;transform:translateY(105%);transition:transform .35s;background:var(--verde);padding-bottom:env(safe-area-inset-bottom)}.barra.su{transform:none}.barra a{display:flex;align-items:center;justify-content:center;min-height:58px;color:#fff;text-decoration:none;font-weight:500}.barra a+a{background:var(--foglio);color:var(--ink)}
+}
+@media (min-width:901px){.pagina-t{display:none}}
+@media (min-width:901px) and (max-height:640px){.front h1{font-size:min(7.3vw,15vh)}.testo h3{font-size:2.6rem}.testo{padding:6% 9%}}
+@media (min-width:1900px){html{font-size:112%}}
+@media (prefers-reduced-motion:reduce) and (min-width:901px){.libro{height:auto;padding:80px 0}.leggio{position:static;height:auto;display:block;place-items:normal;perspective:none}.tomo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;width:auto;aspect-ratio:auto;padding:0 var(--lato);filter:none}.tomo::before,.ferma,.foglio,.cenni{display:none}.pagina-t{display:block;background:var(--foglio)}.pagina-t img{width:100%;height:50vh;object-fit:cover}}

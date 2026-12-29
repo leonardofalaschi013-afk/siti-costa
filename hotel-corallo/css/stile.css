@@ -1,0 +1,108 @@
+/* Hotel Corallo, Castiglioncello */
+@font-face{font-family:"Gloock";src:url(../font/gloock-0.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Manrope";src:url(../font/manrope-0.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+mark{background:var(--conf-f,#ffe27a);color:var(--conf-t,#221a00);padding:.05em .35em;font-weight:600;white-space:nowrap;font-style:normal}
+:focus-visible{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.salta{position:fixed;left:16px;top:-90px;z-index:99;background:#111;color:#fff;padding:12px 18px}
+.salta:focus{top:12px}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* modulo: ogni sito ne cambia misure, bordi e colori */
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:var(--m-aria,22px) 20px;align-content:start}
+.modulo>*{grid-column:1/-1}.modulo .mezzo{grid-column:auto}
+.modulo legend,.modulo .campo>label{display:block;font-weight:var(--m-peso,600);padding:0;margin-bottom:9px}
+.scelte{display:flex;flex-wrap:wrap;gap:10px}
+.scelte label{position:relative;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.scelte span{display:block;padding:11px 17px;line-height:1.2;border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);transition:background .2s,color .2s}
+.scelte input:checked+span{background:var(--m-su,#111);color:var(--m-su-t,#fff);border-color:var(--m-su,#111)}
+.scelte input:focus-visible+span{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 14px;background:var(--m-fondo,#fff);color:var(--m-testo,#111);border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);line-height:1.4}
+.campo textarea{min-height:124px;resize:vertical;display:block}
+.campo [aria-invalid=true]{border-color:var(--m-err,#b3261e)}
+.consenso{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.consenso input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--m-su,#111)}
+.errore{color:var(--m-err,#b3261e);font-weight:600;margin-top:7px}
+.modulo>.errore{margin-top:-12px}
+.esito:not(:empty){border-left:4px solid currentColor;padding-left:14px;font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:760px){.modulo{grid-template-columns:1fr}.modulo .mezzo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.invia{justify-content:center}
+.riga{padding-bottom:.17em;margin-bottom:-.17em}
+
+:root{--fondo:#0b1f22;--acqua:#0f6a70;--luce:#8fd6d2;--crema:#fbf3e4;--corallo:#e2543c;--ink:#0b1f22;--fuoco:#fff;--conf-f:#fbf3e4;--conf-t:#0b1f22;--lato:clamp(20px,4vw,72px);--rientro:clamp(228px,18vw,330px);--m-fondo:#fff;--m-testo:#0b1f22;--m-bordo:1.5px solid #0b1f22;--m-raggio:26px;--m-su:#0f6a70;--m-su-t:#fff;--m-err:#a3240f}
+body{background:var(--fondo);color:#fff;font:500 clamp(17.5px,.35vw + 14.5px,20.5px)/1.58 "Manrope",system-ui,sans-serif}
+h1,h2,h3,.tel{font-family:"Gloock",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.015em}
+h2{font-size:clamp(2.5rem,5.2vw,5.4rem)}
+.tasto{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;background:var(--corallo);color:#190805;border:0;border-radius:28px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .25s}.tasto:hover{background:#ff7a61}
+/* acqua: tre profondità sovrapposte, cambia solo l'opacità */
+.acqua,.acqua i{position:fixed;inset:0;height:100lvh;z-index:-3}.acqua i{position:absolute;opacity:0}
+.acqua .a{opacity:1;background:radial-gradient(90% 60% at 74% 0,#17494d,transparent 70%),#0b1f22}
+.acqua .b{background:radial-gradient(90% 60% at 70% -5%,#2a979a,transparent 72%),#0c4a50}
+.acqua .c{background:radial-gradient(90% 70% at 70% -8%,#2c9a98,transparent 70%),#0f6a70}
+/* il corallo: si vede dalla base alla punta mentre si risale */
+.ramo{position:fixed;z-index:-2;top:0;right:1vw;width:min(41vw,calc(100lvh*.92));height:100lvh;overflow:visible;pointer-events:none}
+.ramo img{position:absolute;left:0;bottom:0;width:100%;height:auto;max-width:none;will-change:transform}
+/* il menu è un rametto */
+.rametto{position:fixed;z-index:6;left:var(--lato);top:50%;transform:translateY(-50%)}
+.rametto svg{position:absolute;left:0;top:-34px;width:34px;height:calc(100% + 68px)}
+.rametto path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rametto ol{display:grid;gap:22px;padding-left:44px}.rametto a{text-decoration:none;font-weight:700;font-size:1rem;display:block;position:relative;padding:3px 0;text-shadow:0 0 12px rgba(11,31,34,.55)}
+.rametto a::before{content:"";position:absolute;left:-33px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:currentColor;transition:transform .35s,background .35s}
+.rametto a[aria-current]::before,.rametto a:hover::before{background:var(--corallo);transform:scale(1.55)}
+.testata{position:absolute;z-index:6;left:var(--lato);right:var(--lato);top:24px;display:flex;justify-content:space-between;align-items:center}
+.testata a:first-child{font:400 1.7rem/1 "Gloock",serif;text-decoration:none}
+.testata .tasto{min-height:48px;padding:0 22px;background:var(--crema)}
+section{position:relative;padding-left:var(--rientro)}
+.fondale{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(50px,11vh,120px)}
+.fondale h1{font-size:clamp(3.4rem,8.3vw,9.4rem);max-width:6.4em;line-height:.94}
+.fondale p{max-width:26em;margin:24px 0 30px;font-size:1.1em}
+.diretto{padding-top:16vh;padding-bottom:18vh}
+.diretto h2{max-width:9em}.diretto>p{max-width:28em;margin-top:22px}
+.tel{display:inline-block;font-size:clamp(3rem,7.6vw,8.2rem);text-decoration-thickness:3px;text-underline-offset:.16em;margin:26px 0 8px;letter-spacing:-.03em}
+/* Castiglioncello in quattro parole */
+.costa{padding-top:8vh;padding-bottom:18vh}
+.costa li{max-width:min(52vw,44em);padding:22px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.costa li:nth-child(2){margin-left:7vw}.costa li:nth-child(3){margin-left:2.5vw}.costa li:nth-child(4){margin-left:10vw}
+.costa b{font:400 clamp(3rem,6.7vw,7.2rem)/1 "Gloock",serif;letter-spacing:-.02em}
+.costa span{max-width:25em}
+.passi{padding-top:4vh;padding-bottom:58vh}
+.passi h2{max-width:10em}
+.passi ol{margin-top:34px;max-width:min(46vw,36em);counter-reset:p}
+.passi li{counter-increment:p;padding:18px 0 18px 62px;position:relative}
+.passi li::before{content:counter(p);position:absolute;left:0;top:14px;width:42px;height:42px;border-radius:50%;background:var(--crema);color:var(--ink);display:grid;place-items:center;font:400 1.35rem/1 "Gloock",serif}
+.passi li+li::after{content:"";position:absolute;left:20px;top:-22px;height:36px;width:2px;background:var(--crema)}
+.passi b{font-weight:800}
+/* la superficie */
+.riva{background:var(--crema);color:var(--ink);--fuoco:#0f6a70;padding:clamp(60px,10vh,120px) var(--lato) 40px var(--rientro);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(34px,6vw,110px);margin-top:0;--conf-f:#ffd3c8}
+.riva::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:calc(100% - 1px);height:52vh;background:linear-gradient(0deg,#d6f0e8,rgba(140,214,206,.75) 38%,transparent)}
+.onda{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:9vw;fill:var(--crema)}
+.riva .testo p{margin-top:18px;max-width:27em}
+.riva .foto-note{border-left:4px solid var(--corallo);padding-left:18px}
+.riva .tasto.invia{color:#190805}
+.piede{grid-column:1/-1;border-top:1.5px solid var(--ink);padding-top:16px;font-size:.95em;display:grid;gap:4px}
+.barra{display:none}
+.sfondo-chiaro .rametto{color:var(--ink)}.sfondo-chiaro .rametto a{text-shadow:none}
+@media (max-width:900px){
+:root{--rientro:20px}
+.rametto{display:none}.testata .tasto{min-height:46px;padding:0 18px}
+.testata .n{display:none}.ramo{width:70vw;right:-37vw}
+.fondale h1{font-size:clamp(3.2rem,16vw,5.4rem)}.fondale p{max-width:62vw}
+.diretto,.costa,.passi{padding-right:20px}.diretto h2{max-width:74vw}.diretto>p{max-width:64vw}.tel{font-size:clamp(2.9rem,14.4vw,4.6rem);white-space:nowrap;text-shadow:0 2px 22px rgba(6,30,34,.8)}
+.diretto{padding-top:12vh;padding-bottom:12vh}
+.costa{padding-bottom:12vh}.costa li,.costa li:nth-child(n){margin-left:0;max-width:64vw}.costa b{font-size:clamp(2.7rem,12.6vw,4.2rem);text-shadow:0 2px 20px rgba(6,40,44,.7)}
+.passi{padding-bottom:50vh}.passi ol{max-width:70vw}.passi h2{max-width:76vw}
+.riva{grid-template-columns:minmax(0,1fr);padding:34px 20px 96px}
+.barra{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--corallo);transform:translateY(105%);transition:transform .35s}.barra.su{transform:none}.barra a{display:flex;align-items:center;justify-content:center;min-height:58px;font-weight:800;color:#190805;text-decoration:none}.barra a+a{background:var(--crema)}
+}
+.fermo .ramo{position:absolute;height:100lvh}.fermo .acqua{position:fixed}

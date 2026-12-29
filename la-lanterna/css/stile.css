@@ -1,0 +1,80 @@
+/* Bagno La Lanterna, Vada */
+@font-face{font-family:"Lilita One";src:url(../font/lilita-one-0.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../font/dm-sans-0.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+mark{background:var(--conf-f,#ffe27a);color:var(--conf-t,#221a00);padding:.05em .35em;font-weight:600;white-space:nowrap;font-style:normal}
+:focus-visible{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.salta{position:fixed;left:16px;top:-90px;z-index:99;background:#111;color:#fff;padding:12px 18px}
+.salta:focus{top:12px}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* modulo: ogni sito ne cambia misure, bordi e colori */
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:var(--m-aria,22px) 20px;align-content:start}
+.modulo>*{grid-column:1/-1}.modulo .mezzo{grid-column:auto}
+.modulo legend,.modulo .campo>label{display:block;font-weight:var(--m-peso,600);padding:0;margin-bottom:9px}
+.scelte{display:flex;flex-wrap:wrap;gap:10px}
+.scelte label{position:relative;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.scelte span{display:block;padding:11px 17px;line-height:1.2;border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);transition:background .2s,color .2s}
+.scelte input:checked+span{background:var(--m-su,#111);color:var(--m-su-t,#fff);border-color:var(--m-su,#111)}
+.scelte input:focus-visible+span{outline:3px solid var(--fuoco,currentColor);outline-offset:3px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 14px;background:var(--m-fondo,#fff);color:var(--m-testo,#111);border:var(--m-bordo,1.5px solid currentColor);border-radius:var(--m-raggio,0);line-height:1.4}
+.campo textarea{min-height:124px;resize:vertical;display:block}
+.campo [aria-invalid=true]{border-color:var(--m-err,#b3261e)}
+.consenso{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.consenso input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--m-su,#111)}
+.errore{color:var(--m-err,#b3261e);font-weight:600;margin-top:7px}
+.modulo>.errore{margin-top:-12px}
+.esito:not(:empty){border-left:4px solid currentColor;padding-left:14px;font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:760px){.modulo{grid-template-columns:1fr}.modulo .mezzo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.invia{justify-content:center}
+.riga{padding-bottom:.17em;margin-bottom:-.17em}
+
+:root{--sabbia:#f0d9ad;--mare:#0b2f4b;--arancio:#f08a24;--panna:#fff6e3;--fuoco:#0b2f4b;--conf-f:#fff;--m-fondo:#fff;--m-testo:#0b2f4b;--m-bordo:2px solid #0b2f4b;--m-raggio:9px;--m-su:#0b2f4b;--m-su-t:#fff;--m-err:#a3230f;--lato:clamp(20px,4.4vw,80px)}
+body{background:var(--sabbia);color:var(--mare);font:450 clamp(17.5px,.35vw + 14.5px,21px)/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,.ora{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:.98;letter-spacing:-.012em}h2{font-size:clamp(2.9rem,6.9vw,7.4rem)}
+.tasto{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border-radius:9px;background:var(--mare);color:#fff;border:0;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}.tasto:hover{background:var(--arancio);color:var(--mare)}
+/* la giornata: l'ombra gira */
+.giorno{position:relative;height:270vh}.sabbia{position:sticky;top:0;height:100vh;height:100svh;min-height:580px;overflow:hidden;color:var(--mare)}
+.sabbia canvas,.sabbia .ferma{position:absolute;left:62%;top:52%;width:max(126vw,176vh);max-width:none;aspect-ratio:1440/912;height:auto;transform:translate(-50%,-50%)}
+.sabbia h1{position:absolute;left:var(--lato);top:clamp(24px,5vh,54px);font-size:min(12.4vw,23vh);line-height:.88}.sabbia h1 span{display:block}.sabbia h1 small{display:block;font:inherit;font-size:.3em;margin-bottom:.18em}
+.sabbia .giu{position:absolute;left:var(--lato);bottom:clamp(28px,6vh,60px);display:grid;gap:14px;justify-items:start;font-weight:600}
+.lato{position:absolute;right:var(--lato);bottom:clamp(28px,6vh,60px);width:min(21em,27vw);text-align:right}.ora{font-size:min(11vw,21vh);line-height:.9;font-variant-numeric:tabular-nums}
+.frasi{position:relative;margin-top:12px;min-height:5.2em}.frasi p{position:absolute;right:0;top:0;opacity:0;transition:opacity .35s;font-weight:600;font-size:1.1em;line-height:1.4}.frasi .si{opacity:1}
+/* spiaggia */
+.spiaggia{position:relative;background:#1d7a9c;color:#fff;--fuoco:#fff}.spiaggia .g{height:108vh;overflow:hidden}.spiaggia .g img{width:100%;height:112%;object-fit:cover;object-position:50% 70%}
+.spiaggia h2{position:absolute;left:var(--lato);top:clamp(40px,9vh,100px);max-width:8.4em}
+.spiaggia .d{background:var(--sabbia);color:var(--mare);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:clamp(20px,3vw,54px);padding:0 var(--lato) clamp(90px,16vh,180px);align-items:end}.spiaggia .d img{width:100%;object-fit:cover}.spiaggia .d img:nth-child(1){aspect-ratio:4/5;margin-top:-16vh;position:relative}.spiaggia .d img:nth-child(2){aspect-ratio:4/3}.spiaggia .d p+p{margin-top:14px}
+/* cucina */
+.cucina{background:var(--mare);color:var(--panna);--fuoco:#ffc37a;padding:clamp(90px,16vh,180px) 0 0}.cucina h2{padding:0 var(--lato)}
+.cucina .carta{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:5vw;padding:clamp(40px,8vh,90px) var(--lato) clamp(60px,12vh,130px);align-items:start}.cucina img{width:100%;object-fit:cover}
+.cucina dl{display:grid;gap:clamp(22px,4vh,42px)}.cucina dt{font:400 clamp(1.7rem,2.8vw,3rem)/1.1 "Lilita One",sans-serif;color:#ffb35c}.cucina dd{margin-top:6px;max-width:26em}
+.cucina .larga{height:86vh;overflow:hidden}.cucina .larga img{height:100%}
+/* tramonto */
+.tramonto{background:#e9801f;color:#2a1206;--fuoco:#2a1206}.tramonto .fin{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:end;gap:5vw;padding:clamp(80px,14vh,150px) var(--lato) clamp(60px,10vh,110px) 0}.tramonto .fin img{width:100%}.tramonto h2{margin-bottom:22px}
+.tramonto .f{height:118vh;overflow:hidden}.tramonto .f img{width:100%;height:100%;object-fit:cover}
+/* quanto resti */
+.resti{padding:clamp(90px,16vh,170px) var(--lato);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6vw;align-items:start}.resti ul{padding:0}.resti li a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;text-decoration:none;font:400 clamp(1.7rem,3.4vw,3.6rem)/1.1 "Lilita One",sans-serif;padding:13px 0;border-bottom:3px solid;transition:padding .45s cubic-bezier(.16,1,.3,1),color .2s}.resti li a:hover{padding-left:.6em;color:#a8420a}.resti li span{font:600 17px/1 "DM Sans",sans-serif}.resti .s{margin-top:30px}.resti .s p+p{margin-top:12px}
+.passa{background:var(--panna);padding:clamp(90px,16vh,170px) var(--lato) 34px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6vw}.passa .n{display:block;font:400 clamp(2rem,3.8vw,4rem)/1.1 "Lilita One",sans-serif;margin:24px 0 10px;text-decoration-thickness:3px}.passa .v p+p{margin-top:8px}
+.piede{grid-column:1/-1;border-top:3px solid;padding-top:16px;display:grid;gap:4px;font-size:.93em}
+.barra{position:fixed;z-index:9;right:18px;bottom:18px;display:flex;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.barra .tasto+.tasto{border-radius:0 9px 9px 0;background:var(--arancio);color:var(--mare)}.barra .tasto:first-child{border-radius:9px 0 0 9px}.barra.su{opacity:1;visibility:visible}
+.fermo .sabbia .ferma{object-fit:cover}.fermo .giorno{height:auto}.fermo .frasi{min-height:0}.fermo .frasi p{position:static;opacity:1;font-size:1rem;line-height:1.35;margin-top:7px}.fermo .ora{font-size:clamp(3.4rem,8vw,7rem)}.fermo .sabbia{position:relative}
+@media (max-width:760px){
+.sabbia canvas,.sabbia .ferma{width:auto;height:max(106svh,150vw);aspect-ratio:548/760;left:50%;top:48%}.sabbia h1{font-size:19.6vw}.sabbia .giu{display:none}
+.sabbia::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(0deg,rgba(7,30,49,.92) 40%,transparent);z-index:1}
+.lato{z-index:2;left:var(--lato);right:var(--lato);width:auto;text-align:left;bottom:calc(20px + env(safe-area-inset-bottom));color:#fff!important}.ora{font-size:21vw}.frasi{min-height:4.6em}.frasi p{left:0}
+.giorno{height:240vh}
+.spiaggia .g{height:88vh}.spiaggia .g img{object-position:36% 60%}.spiaggia .d{grid-template-columns:1fr 1fr;gap:16px}.spiaggia .d img:nth-child(1){margin-top:-60px}.spiaggia .d img:nth-child(2){aspect-ratio:4/5}.spiaggia .d div{grid-column:1/-1;margin-top:14px}
+.cucina .carta,.tramonto .fin,.resti,.passa{grid-template-columns:minmax(0,1fr);gap:38px}.cucina .larga{height:56vh}.tramonto .fin{padding-right:0}.tramonto .fin div{padding:0 var(--lato)}.tramonto .f{height:86vh}.tramonto .f img{object-position:62% 50%}
+.barra{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.barra .tasto{flex:1;padding:0 12px}.passa{padding-bottom:100px}
+}
